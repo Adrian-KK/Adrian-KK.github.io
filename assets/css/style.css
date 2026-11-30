@@ -1,0 +1,394 @@
+/* =============================================================
+   BASE RESET
+   ============================================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: #faf7f0;
+  color: #1d2440;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Arial, sans-serif;
+  line-height: 1.65;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+/* =============================================================
+   TYPOGRAPHY - serif headings, sans body
+   ============================================================= */
+h1, h2, h3 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: normal;
+  line-height: 1.2;
+}
+
+/* =============================================================
+   LAYOUT - shared max-width container
+   ============================================================= */
+.topbar-inner,
+.hero,
+.section,
+.footer-inner {
+  max-width: 1080px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* =============================================================
+   TOP BAR
+   ============================================================= */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: #faf7f0;
+  border-bottom: 1px solid #e2ddd4;
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.wordmark {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-variant: small-caps;
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  color: #1d2440;
+}
+
+.topbar-nav a {
+  font-size: 0.82rem;
+  letter-spacing: 0.07em;
+  color: #666;
+  text-decoration: none;
+  margin-left: 28px;
+}
+
+.topbar-nav a:hover {
+  color: #1d2440;
+}
+
+/* =============================================================
+   HERO
+   ============================================================= */
+.hero {
+  padding-top: 96px;
+  padding-bottom: 80px;
+  text-align: center;
+}
+
+.hero-name {
+  font-size: clamp(2.2rem, 6vw, 4.4rem);
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  margin-bottom: 18px;
+  color: #1d2440;
+}
+
+.hero-tagline {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+  color: #888;
+  margin-bottom: 20px;
+}
+
+.hero-intro {
+  font-size: 0.9rem;
+  color: #aaa;
+  font-style: italic;
+}
+
+/* =============================================================
+   SECTION WRAPPER
+   ============================================================= */
+.section {
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+
+.section-heading {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-variant: small-caps;
+  font-size: 1.15rem;
+  letter-spacing: 0.1em;
+  color: #1d2440;
+  margin-bottom: 40px;
+}
+
+/* =============================================================
+   FEATURED CARDS
+   ============================================================= */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(29, 36, 64, 0.11);
+}
+
+/* Thin dark frame around the cover SVG */
+.frame {
+  border: 1.5px solid #222;
+  background-color: #f0ece4;
+  line-height: 0; /* removes inline gap below svg */
+}
+
+.card-cover {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Small-caps plaque caption below the frame */
+.plaque {
+  font-size: 0.68rem;
+  font-variant: small-caps;
+  letter-spacing: 0.14em;
+  color: #aaa;
+  margin-top: 7px;
+  margin-bottom: 14px;
+}
+
+.card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.1rem;
+  color: #1d2440;
+  margin-bottom: 8px;
+}
+
+.card-desc {
+  font-size: 0.86rem;
+  color: #666;
+  line-height: 1.6;
+  flex: 1;
+  margin-bottom: 16px;
+}
+
+.card-links {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  padding: 6px 15px;
+  background-color: #1d2440;
+  color: #faf7f0;
+  text-decoration: none;
+  border: 1px solid #1d2440;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover {
+  background-color: #2e3a60;
+  border-color: #2e3a60;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: #1d2440;
+}
+
+.btn-outline:hover {
+  background-color: #1d2440;
+  color: #faf7f0;
+}
+
+/* =============================================================
+   COLLECTION / ACCORDION
+   ============================================================= */
+.accordion {
+  border-top: 1px solid #ddd;
+}
+
+.accordion-item {
+  border-bottom: 1px solid #ddd;
+}
+
+.accordion-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 17px 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1rem;
+  color: #1d2440;
+  text-align: left;
+}
+
+.accordion-btn:hover {
+  color: #444;
+}
+
+/* +/- indicator via pseudo-element on the icon span */
+.accordion-icon::before {
+  content: '+';
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 1.1rem;
+  color: #bbb;
+  line-height: 1;
+  display: inline-block;
+  transition: transform 0.18s ease;
+}
+
+.accordion-btn[aria-expanded="true"] .accordion-icon::before {
+  content: '\2212'; /* minus sign */
+}
+
+.accordion-panel {
+  padding-bottom: 20px;
+  padding-right: 32px;
+}
+
+.accordion-panel p {
+  font-size: 0.86rem;
+  color: #666;
+  line-height: 1.65;
+}
+
+.accordion-panel p + p {
+  margin-top: 6px;
+}
+
+.links-placeholder {
+  color: #bbb;
+  font-style: italic;
+}
+
+/* =============================================================
+   ABOUT
+   ============================================================= */
+.about-text {
+  font-size: 0.95rem;
+  color: #aaa;
+  font-style: italic;
+  max-width: 540px;
+}
+
+/* =============================================================
+   FOOTER
+   ============================================================= */
+.footer {
+  border-top: 1px solid #ddd;
+  margin-top: 16px;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 36px;
+  padding-bottom: 36px;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 0.86rem;
+}
+
+.footer-links a {
+  color: #1d2440;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.email-placeholder {
+  color: #bbb;
+  font-style: italic;
+}
+
+.copyright {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-variant: small-caps;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: #bbb;
+}
+
+/* =============================================================
+   RESPONSIVE
+   ============================================================= */
+@media (max-width: 800px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .hero {
+    padding-top: 60px;
+    padding-bottom: 52px;
+  }
+
+  .hero-name {
+    font-size: 2.0rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar-nav a {
+    margin-left: 16px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -147,42 +147,78 @@ h1, h2, h3 {
 .cards-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
+  gap: 40px;
   align-items: start;
 }
 
 .card {
   display: flex;
   flex-direction: column;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.25s ease;
 }
 
 .card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 28px rgba(29, 36, 64, 0.11);
+  transform: translateY(-4px);
 }
 
-/* Thin dark frame around the cover SVG */
+/* Framed artwork: bronze outer frame + inner bevel highlight + white mat.
+   A layered resting shadow lifts the frame off the warm wall at all times. */
 .frame {
-  border: 1.5px solid #222;
-  background-color: #f0ece4;
-  line-height: 0; /* removes inline gap below svg */
+  background-color: #ffffff;       /* white mat around the artwork */
+  border: 3px solid #3a3128;       /* dark bronze-brown frame */
+  padding: 13px;                   /* mat width between frame and artwork */
+  line-height: 0;                  /* removes inline gap below the image */
+  box-shadow:
+    0 22px 38px -14px rgba(43, 34, 24, 0.40),   /* soft deep drop shadow */
+    0 8px 14px -8px rgba(43, 34, 24, 0.28),     /* tighter contact shadow */
+    inset 0 0 0 1px rgba(214, 196, 160, 0.30);  /* thin inner bevel highlight */
+  transition: box-shadow 0.25s ease;
 }
 
+.card:hover .frame {
+  box-shadow:
+    0 30px 50px -16px rgba(43, 34, 24, 0.46),
+    0 10px 18px -8px rgba(43, 34, 24, 0.30),
+    inset 0 0 0 1px rgba(214, 196, 160, 0.35);
+}
+
+/* Real screenshot cover: 4:3 crop, hairline separating artwork from the mat */
 .card-cover {
   width: 100%;
-  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
   display: block;
+  box-shadow: 0 0 0 1px rgba(29, 24, 16, 0.08);
 }
 
-/* Small-caps plaque caption below the frame */
+/* Caption plaque: thin-bordered ivory box, centred under the frame,
+   serif title line + small mono meta line. */
 .plaque {
-  font-size: 0.68rem;
-  font-variant: small-caps;
-  letter-spacing: 0.14em;
-  color: #aaa;
-  margin-top: 7px;
-  margin-bottom: 14px;
+  align-self: center;
+  max-width: 90%;
+  margin-top: 20px;
+  margin-bottom: 18px;
+  padding: 11px 20px 12px;
+  background-color: #fffdf8;
+  border: 1px solid #b3a894;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.plaque-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
+  color: #1d2440;
+}
+
+.plaque-meta {
+  font-family: 'SF Mono', ui-monospace, Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.13em;
+  color: #9a8f7d;
 }
 
 .card-body {
@@ -191,25 +227,20 @@ h1, h2, h3 {
   flex-direction: column;
 }
 
-.card-title {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 1.1rem;
-  color: #1d2440;
-  margin-bottom: 8px;
-}
-
 .card-desc {
   font-size: 0.86rem;
   color: #666;
   line-height: 1.6;
   flex: 1;
   margin-bottom: 16px;
+  text-align: center;
 }
 
 .card-links {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
+  justify-content: center;
 }
 
 /* Buttons */
@@ -369,7 +400,7 @@ h1, h2, h3 {
 @media (max-width: 800px) {
   .cards-grid {
     grid-template-columns: 1fr;
-    gap: 48px;
+    gap: 56px;
   }
 
   .hero {
@@ -385,6 +416,15 @@ h1, h2, h3 {
 @media (max-width: 480px) {
   .topbar-nav a {
     margin-left: 16px;
+  }
+
+  .frame {
+    padding: 10px;
+  }
+
+  .plaque {
+    max-width: 100%;
+    padding: 10px 16px 11px;
   }
 
   .footer-inner {

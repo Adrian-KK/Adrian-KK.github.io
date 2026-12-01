@@ -161,17 +161,17 @@ h1, h2, h3 {
   transform: translateY(-6px);
 }
 
-/* Layered museum frame (Claude's design): thin black outer ring + brown wood
-   molding with a 3D bevel (light top/left, dark bottom/right) + dark inner
-   slip + warm cream mat + big soft drop shadow (unchanged). */
+/* Carved wood museum frame: thin black outer ring + wood molding with real
+   grain (inline SVG: feTurbulence streaks, carved ridge lines, spotlight
+   falloff bright on top / shaded at the bottom) + dark inner slip + warm
+   cream mat + big soft drop shadow (unchanged). Molding stays 7px wide. */
 .frame {
   background-color: #E3D9CF;        /* warm cream mat, as in the mockup */
-  border-style: solid;
-  border-width: 7px;
-  border-top-color: #a07258;         /* top edge catches the light */
-  border-left-color: #9a6c52;        /* left edge catches the light */
-  border-bottom-color: #3f2010;      /* bottom edge in shade */
-  border-right-color: #3f2010;       /* right edge in shade */
+  border: 7px solid transparent;     /* width for the border-image molding */
+  border-image-source: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%22120%22%20height=%22120%22%20viewBox=%220%200%20120%20120%22%3E%20%3Cdefs%3E%20%3CclipPath%20id=%22ring%22%3E%20%3Cpath%20fill-rule=%22evenodd%22%20d=%22M0,0%20H120%20V120%20H0%20Z%20M24,24%20H96%20V96%20H24%20Z%22/%3E%20%3C/clipPath%3E%20%3Cfilter%20id=%22grainDark%22%20x=%220%22%20y=%220%22%20width=%22120%22%20height=%22120%22%20filterUnits=%22userSpaceOnUse%22%3E%20%3CfeTurbulence%20type=%22fractalNoise%22%20baseFrequency=%220.015%200.35%22%20numOctaves=%223%22%20seed=%227%22%20result=%22n%22/%3E%20%3CfeColorMatrix%20in=%22n%22%20type=%22matrix%22%20values=%220%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200%200.75%200%22/%3E%20%3C/filter%3E%20%3Cfilter%20id=%22grainLight%22%20x=%220%22%20y=%220%22%20width=%22120%22%20height=%22120%22%20filterUnits=%22userSpaceOnUse%22%3E%20%3CfeTurbulence%20type=%22fractalNoise%22%20baseFrequency=%220.02%200.3%22%20numOctaves=%223%22%20seed=%2221%22%20result=%22n%22/%3E%20%3CfeColorMatrix%20in=%22n%22%20type=%22matrix%22%20values=%220%200%200%200%201%200%200%200%200%200.92%200%200%200%200%200.72%200%200%200%200.5%200%22/%3E%20%3C/filter%3E%20%3ClinearGradient%20id=%22lightfall%22%20x1=%220%22%20y1=%220%22%20x2=%220%22%20y2=%221%22%3E%20%3Cstop%20offset=%220%22%20stop-color=%22%23ffe1b4%22%20stop-opacity=%220.62%22/%3E%20%3Cstop%20offset=%220.35%22%20stop-color=%22%23ffe1b4%22%20stop-opacity=%220.06%22/%3E%20%3Cstop%20offset=%220.7%22%20stop-color=%22%23140a02%22%20stop-opacity=%220.08%22/%3E%20%3Cstop%20offset=%221%22%20stop-color=%22%23140a02%22%20stop-opacity=%220.5%22/%3E%20%3C/linearGradient%3E%20%3C/defs%3E%20%3C!--%20warm%20mid-brown%20base%20--%3E%20%3Cpath%20fill=%22%237d5636%22%20fill-rule=%22evenodd%22%20d=%22M0,0%20H120%20V120%20H0%20Z%20M24,24%20H96%20V96%20H24%20Z%22/%3E%20%3C!--%20wood%20grain:%20dark%20streaks%20+%20light%20streaks,%20clipped%20to%20the%20ring%20--%3E%20%3Cg%20clip-path=%22url(%23ring)%22%3E%20%3Crect%20x=%220%22%20y=%220%22%20width=%22120%22%20height=%22120%22%20filter=%22url(%23grainDark)%22%20opacity=%220.7%22/%3E%20%3Crect%20x=%220%22%20y=%220%22%20width=%22120%22%20height=%22120%22%20filter=%22url(%23grainLight)%22%20opacity=%220.55%22/%3E%20%3C!--%20spotlight%20from%20above:%20bright%20top,%20shaded%20bottom%20--%3E%20%3Crect%20x=%220%22%20y=%220%22%20width=%22120%22%20height=%22120%22%20fill=%22url(%23lightfall)%22/%3E%20%3C/g%3E%20%3C!--%20carved%20ridges:%20light%20bead%20near%20the%20outer%20edge,%20dark%20groove%20near%20the%20inner%20edge%20--%3E%20%3Crect%20x=%225%22%20y=%225%22%20width=%22110%22%20height=%22110%22%20fill=%22none%22%20stroke=%22%23ffd6a0%22%20stroke-opacity=%220.62%22%20stroke-width=%222%22/%3E%20%3Crect%20x=%2212%22%20y=%2212%22%20width=%2296%22%20height=%2296%22%20fill=%22none%22%20stroke=%22%233c200c%22%20stroke-opacity=%220.45%22%20stroke-width=%221.2%22/%3E%20%3Crect%20x=%2218%22%20y=%2218%22%20width=%2284%22%20height=%2284%22%20fill=%22none%22%20stroke=%22%23190c04%22%20stroke-opacity=%220.65%22%20stroke-width=%222%22/%3E%20%3C/svg%3E");
+  border-image-slice: 24;            /* SVG ring thickness, in user units */
+  border-image-width: 7px;
+  border-image-repeat: stretch;
   outline: 2px solid #100c08;       /* thin black outer ring */
   outline-offset: 0;
   padding: 14px;                     /* mat width between frame and artwork */

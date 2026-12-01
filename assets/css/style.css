@@ -344,6 +344,13 @@ h1, h2, h3 {
   font-style: italic;
 }
 
+.collection-cover {
+  display: block;
+  max-width: 640px;
+  border: 1px solid #ddd;
+  margin: 4px 0 12px;
+}
+
 /* =============================================================
    ABOUT
    ============================================================= */

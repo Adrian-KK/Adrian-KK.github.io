@@ -138,6 +138,15 @@ h1, h2, h3 {
   font-size: 1.15rem;
   letter-spacing: 0.1em;
   color: #1d2440;
+  margin-bottom: 12px;
+}
+
+/* Small Chinese subtitle tucked under a section heading, same serif idiom */
+.section-subtitle {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  color: #999;
   margin-bottom: 40px;
 }
 
@@ -146,7 +155,7 @@ h1, h2, h3 {
    ============================================================= */
 .cards-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 40px;
   align-items: start;
 }
@@ -279,76 +288,35 @@ h1, h2, h3 {
 }
 
 /* =============================================================
-   COLLECTION / ACCORDION
+   COMING SOON — simple visible cards, no covers
    ============================================================= */
-.accordion {
-  border-top: 1px solid #ddd;
+.soon-card {
+  border: 1px solid #ddd;
+  background-color: #f7f2e8;
+  padding: 22px 24px 20px;
 }
 
-.accordion-item {
-  border-bottom: 1px solid #ddd;
-}
-
-.accordion-btn {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 17px 0;
-  background: none;
-  border: none;
-  cursor: pointer;
+.soon-title {
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: 1rem;
+  font-size: 1.05rem;
+  letter-spacing: 0.01em;
   color: #1d2440;
-  text-align: left;
+  margin-bottom: 8px;
 }
 
-.accordion-btn:hover {
-  color: #444;
-}
-
-/* +/- indicator via pseudo-element on the icon span */
-.accordion-icon::before {
-  content: '+';
-  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 1.1rem;
-  color: #bbb;
-  line-height: 1;
-  display: inline-block;
-  transition: transform 0.18s ease;
-}
-
-.accordion-btn[aria-expanded="true"] .accordion-icon::before {
-  content: '\2212'; /* minus sign */
-}
-
-.accordion-panel {
-  padding-bottom: 20px;
-  padding-right: 32px;
-}
-
-.accordion-panel p {
+.soon-card p {
   font-size: 0.86rem;
   color: #666;
   line-height: 1.65;
 }
 
-.accordion-panel p + p {
+.soon-card p + p {
   margin-top: 6px;
 }
 
 .links-placeholder {
   color: #bbb;
   font-style: italic;
-}
-
-.collection-cover {
-  display: block;
-  max-width: 640px;
-  border: 1px solid #ddd;
-  margin: 4px 0 12px;
 }
 
 /* =============================================================

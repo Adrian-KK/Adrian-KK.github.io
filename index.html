@@ -5,6 +5,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>YAN JIANGHAO - Portfolio</title>
   <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    /* Inline SVG covers: same 4:3 box as .card-cover screenshots */
+    .card-svg {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 4 / 3;
+      display: block;
+      box-shadow: 0 0 0 1px rgba(29, 24, 16, 0.08);
+    }
+
+    /* Low-key, non-interactive status badge (sits where buttons would) */
+    .status-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      padding: 6px 15px;
+      color: #6b6257;
+      border: 1px solid #c5c0b4;
+      background-color: transparent;
+      cursor: default;
+      user-select: none;
+    }
+
+    /* Intro and About copy: readable body tone instead of faint italic */
+    .hero-intro {
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #6b6257;
+      font-style: normal;
+    }
+
+    .about-text {
+      max-width: 640px;
+      color: #4a4f63;
+      font-style: normal;
+    }
+  </style>
 </head>
 <body>
 
@@ -24,11 +64,222 @@
   <div class="hero">
     <h1 class="hero-name">YAN JIANGHAO</h1>
     <p class="hero-tagline">Builder &nbsp;&middot;&nbsp; AI &nbsp;&middot;&nbsp; Web3</p>
-    <p class="hero-intro">A short introduction will be added here.</p>
+    <p class="hero-intro">Independent builder working across privacy-preserving Web3 systems, grounded enterprise AI, and interactive developer tools—focused on verifiable engineering from smart-contract cryptography to production deployments.</p>
   </div>
 
-  <!-- ============ INTERACTIVE DEMOS ============ -->
+  <!-- ============ WEB3 & BLOCKCHAIN ============ -->
   <section id="work" class="section">
+    <h2 class="section-heading">Web3 &amp; Blockchain</h2>
+    <p class="section-subtitle">Web3 与区块链</p>
+    <div class="cards-grid">
+
+      <!-- Card: VeilLend -->
+      <article class="card">
+        <div class="frame">
+          <img class="card-cover" src="assets/img/cover-veillend.webp" alt="VeilLend demo — privacy-preserving lending protocol with FHE-encrypted positions">
+        </div>
+        <div class="plaque">
+          <span class="plaque-title">VeilLend</span>
+          <span class="plaque-desc">Most on-chain lending exposes every balance publicly; VeilLend encrypts collateral, debt, and liquidity amounts end-to-end using Fully Homomorphic Encryption (FHE) on Sepolia so only the wallet owner can decrypt their positions. Spans three markets (core lending and up to ~4x leverage), with all 11 contracts verified on Etherscan and 95/95 tests passing.</span>
+        </div>
+        <div class="card-body">
+          <div class="card-links">
+            <a href="https://veillend.azurewebsites.net" target="_blank" rel="noopener" class="btn">Demo</a>
+            <a href="https://github.com/Adrian-KK/veillend" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card: QuantumSafe -->
+      <article class="card">
+        <div class="frame">
+          <svg class="card-svg" viewBox="0 0 400 300" role="img" aria-label="QuantumSafe migration diagram: Legacy ECDSA, then Hybrid AND requiring ECDSA plus ML-DSA-44, then Post-Quantum FIPS 204; ERC-4337 one-way migration" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="qs-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M0,1 L9,5 L0,9" fill="none" stroke="#1d2440" stroke-width="1.4"/>
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="400" height="300" fill="#f7f2e8"/>
+            <rect x="10" y="10" width="380" height="280" fill="none" stroke="#c5c0b4" stroke-width="0.8"/>
+            <g font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+              <rect x="20" y="105" width="104" height="80" fill="#faf7f0" stroke="#1d2440" stroke-width="1.1"/>
+              <text x="72" y="141" font-size="14" fill="#1d2440">Legacy</text>
+              <text x="72" y="161" font-size="9.5" fill="#6b6257" letter-spacing="0.6">ECDSA</text>
+
+              <rect x="148" y="105" width="104" height="80" fill="#faf7f0" stroke="#1d2440" stroke-width="1.1"/>
+              <rect x="152" y="109" width="96" height="72" fill="none" stroke="#7d5636" stroke-width="0.7"/>
+              <text x="200" y="141" font-size="14" fill="#1d2440">Hybrid AND</text>
+              <text x="200" y="161" font-size="8.6" fill="#6b6257" letter-spacing="0.2">ECDSA + ML-DSA-44</text>
+
+              <rect x="276" y="105" width="104" height="80" fill="#faf7f0" stroke="#1d2440" stroke-width="1.1"/>
+              <text x="328" y="141" font-size="14" fill="#1d2440">Post-Quantum</text>
+              <text x="328" y="161" font-size="9.5" fill="#6b6257" letter-spacing="0.6">FIPS 204</text>
+
+              <text x="200" y="250" font-size="10" fill="#6b6257" letter-spacing="1.2">ERC-4337 · One-Way Migration</text>
+            </g>
+            <line x1="126" y1="145" x2="145" y2="145" stroke="#1d2440" stroke-width="1.1" marker-end="url(#qs-arrow)"/>
+            <line x1="254" y1="145" x2="273" y2="145" stroke="#1d2440" stroke-width="1.1" marker-end="url(#qs-arrow)"/>
+            <line x1="40" y1="222" x2="360" y2="222" stroke="#8d8577" stroke-width="0.7" stroke-dasharray="3 3"/>
+          </svg>
+        </div>
+        <div class="plaque">
+          <span class="plaque-title">QuantumSafe</span>
+          <span class="plaque-desc">A smart-wallet migration framework that helps Ethereum accounts transition safely to post-quantum security—first requiring both classic ECDSA and post-quantum ML-DSA-44 (FIPS 204) signatures to pass together before moving to post-quantum-only signing (ERC-4337). Phases 1–6 are complete (Phase 7 in progress); benchmarked on a self-hosted Rundler bundler with dual ML-DSA verification at 8,209,027 gas (below the 8,388,608 cap) and 113/113 checks passing.</span>
+        </div>
+        <div class="card-body">
+          <div class="card-links">
+            <a href="https://github.com/Adrian-KK/quantumsafe" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+            <span class="status-tag">In Development</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card: ZRent -->
+      <article class="card">
+        <div class="frame">
+          <svg class="card-svg" viewBox="0 0 400 300" role="img" aria-label="ZRent privacy-proof flow: Request, Consent, ZK Proof, Fulfill, Receipt; consent-gated zero-knowledge rental flow" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="zr-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0,1 L9,5 L0,9" fill="none" stroke="#1d2440" stroke-width="1.4"/>
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="400" height="300" fill="#f7f2e8"/>
+            <rect x="10" y="10" width="380" height="280" fill="none" stroke="#c5c0b4" stroke-width="0.8"/>
+
+            <!-- credential mark above Consent -->
+            <g fill="none" stroke="#7d5636" stroke-width="1">
+              <rect x="114" y="86" width="24" height="17"/>
+              <circle cx="120" cy="94.5" r="3"/>
+              <line x1="126" y1="92" x2="134" y2="92"/>
+              <line x1="126" y1="97" x2="132" y2="97"/>
+            </g>
+            <!-- lock mark above ZK Proof -->
+            <g fill="none" stroke="#7d5636" stroke-width="1">
+              <path d="M194,92 v-5 a6,6 0 0 1 12,0 v5"/>
+              <rect x="190" y="92" width="20" height="14"/>
+              <line x1="200" y1="97" x2="200" y2="101"/>
+            </g>
+
+            <g font-family="Georgia, 'Times New Roman', serif" text-anchor="middle" font-size="11" fill="#1d2440">
+              <rect x="24" y="125" width="56" height="40" fill="#faf7f0" stroke="#1d2440" stroke-width="1.1"/>
+              <text x="52" y="149">Request</text>
+              <rect x="98" y="125" width="56" height="40" fill="#faf7f0" stroke="#1d2440" stroke-width="1.1"/>
+              <text x="126" y="149">Consent</text>
+              <rect x="172" y="125" width="56" height="40" fill="#faf7f0" stroke="#1d2440" stroke-width="1.1"/>
+              <rect x="175" y="128" width="50" height="34" fill="none" stroke="#7d5636" stroke-width="0.7"/>
+              <text x="200" y="149">ZK Proof</text>
+              <rect x="246" y="125" width="56" height="40" fill="#faf7f0" stroke="#1d2440" stroke-width="1.1"/>
+              <text x="274" y="149">Fulfill</text>
+              <rect x="320" y="125" width="56" height="40" fill="#faf7f0" stroke="#1d2440" stroke-width="1.1"/>
+              <text x="348" y="149">Receipt</text>
+            </g>
+            <g stroke="#1d2440" stroke-width="1.1">
+              <line x1="81" y1="145" x2="96" y2="145" marker-end="url(#zr-arrow)"/>
+              <line x1="155" y1="145" x2="170" y2="145" marker-end="url(#zr-arrow)"/>
+              <line x1="229" y1="145" x2="244" y2="145" marker-end="url(#zr-arrow)"/>
+              <line x1="303" y1="145" x2="318" y2="145" marker-end="url(#zr-arrow)"/>
+            </g>
+            <line x1="40" y1="222" x2="360" y2="222" stroke="#8d8577" stroke-width="0.7" stroke-dasharray="3 3"/>
+            <text x="200" y="250" font-family="Georgia, 'Times New Roman', serif" text-anchor="middle" font-size="10" fill="#6b6257" letter-spacing="1">Consent-Gated Zero-Knowledge Rental Flow</text>
+          </svg>
+        </div>
+        <div class="plaque">
+          <span class="plaque-title">ZRent</span>
+          <span class="plaque-desc">A privacy-preserving rental platform where tenants verify residency and income brackets without sharing raw addresses or payslips—using consent-gated zero-knowledge proofs across parking, resident reviews, facility booking, and on-chain CCD rent payments. Built as concept originator and backend lead in a 6-person Concordium hackathon team; the full 7-step backend flow is complete with 515/515 tests passing.</span>
+        </div>
+        <div class="card-body">
+          <div class="card-links">
+            <span class="status-tag">Backend Complete</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ AI & AGENTIC SYSTEMS ============ -->
+  <section id="agents" class="section">
+    <h2 class="section-heading">AI &amp; Agentic Systems</h2>
+    <p class="section-subtitle">智能体系统</p>
+    <div class="cards-grid">
+
+      <!-- Card: Fuduoduo Sales Training Platform -->
+      <article class="card">
+        <div class="frame">
+          <!-- FUDUODUO_COVER_INTERIM: replace inline SVG with <img src="assets/img/cover-fuduoduo.webp" alt="Fuduoduo Sales Training Platform"> once browser screenshot of https://fdd-training.eltc.cn is captured -->
+          <svg class="card-svg" viewBox="0 0 400 300" role="img" aria-label="Fuduoduo retrieval-guardrail flow: 3,200+ docs and about 90k chunks feed grounded retrieval, which branches to cited answer, refuse when no evidence, or escalate on conflict" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="fdd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M0,1 L9,5 L0,9" fill="none" stroke="#1d2440" stroke-width="1.4"/>
+              </marker>
+            </defs>
+            <rect x="0" y="0" width="400" height="300" fill="#f7f2e8"/>
+            <rect x="10" y="10" width="380" height="280" fill="none" stroke="#c5c0b4" stroke-width="0.8"/>
+
+            <g font-family="Georgia, 'Times New Roman', serif" text-anchor="middle" fill="#1d2440">
+              <!-- source corpus (stacked sheets) -->
+              <rect x="26" y="121" width="92" height="66" fill="#f7f2e8" stroke="#8d8577" stroke-width="0.8"/>
+              <rect x="22" y="117" width="92" height="66" fill="#faf7f0" stroke="#1d2440" stroke-width="1.1"/>
+              <text x="68" y="146" font-size="12">3,200+ Docs</text>
+              <text x="68" y="164" font-size="10" fill="#6b6257">~90k Chunks</text>
+
+              <rect x="146" y="117" width="92" height="66" fill="#faf7f0" stroke="#1d2440" stroke-width="1.1"/>
+              <rect x="150" y="121" width="84" height="58" fill="none" stroke="#7d5636" stroke-width="0.7"/>
+              <text x="192" y="146" font-size="12">Grounded</text>
+              <text x="192" y="163" font-size="12">Retrieval</text>
+
+              <rect x="272" y="56" width="108" height="44" fill="#faf7f0" stroke="#1d2440" stroke-width="1.1"/>
+              <text x="326" y="82" font-size="11.5">Cited Answer</text>
+
+              <rect x="272" y="128" width="108" height="44" fill="#faf7f0" stroke="#1d2440" stroke-width="1.1"/>
+              <text x="326" y="147" font-size="11.5">Refuse</text>
+              <text x="326" y="162" font-size="9.5" fill="#6b6257">(No Evidence)</text>
+
+              <rect x="272" y="200" width="108" height="44" fill="#faf7f0" stroke="#1d2440" stroke-width="1.1"/>
+              <text x="326" y="219" font-size="11.5">Escalate</text>
+              <text x="326" y="234" font-size="9.5" fill="#6b6257">(Conflict)</text>
+            </g>
+            <g fill="none" stroke="#1d2440" stroke-width="1.1">
+              <line x1="119" y1="150" x2="143" y2="150" marker-end="url(#fdd-arrow)"/>
+              <path d="M239,150 H252 V78 H269" marker-end="url(#fdd-arrow)"/>
+              <line x1="239" y1="150" x2="269" y2="150" marker-end="url(#fdd-arrow)"/>
+              <path d="M252,150 V222 H269" marker-end="url(#fdd-arrow)"/>
+            </g>
+          </svg>
+        </div>
+        <div class="plaque">
+          <span class="plaque-title">Fuduoduo Sales Training Platform</span>
+          <span class="plaque-desc">An enterprise sales learning and knowledge platform independently architected, built, and delivered for Beijing Jietong Wuxian Technology, actively used by ~100 sales representatives. Grounded in 3,200+ internal documents (~90,000 evidence chunks), it enforces citation-backed answers, refuses to guess when evidence is missing, and escalates conflicting records to human reviewers.</span>
+        </div>
+        <div class="card-body">
+          <div class="card-links">
+            <a href="https://fdd-training.eltc.cn" target="_blank" rel="noopener" class="btn">Live Portal</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card: Memory Agent -->
+      <article class="card">
+        <div class="frame">
+          <img class="card-cover" src="assets/img/cover-memory-agent.webp" alt="Memory Agent demo — card catalog of Alice's memories with salience bars">
+        </div>
+        <div class="plaque">
+          <span class="plaque-title">Memory Agent</span>
+          <span class="plaque-desc">An MCP-native AI agent that remembers important context across sessions, surfaces relevant facts automatically, and retires outdated information—deployed live on Azure (Japan East). Evaluated at 1.000 retrieval recall with a 0.000 stale-fact rate, alongside an openly reported 0.60 success rate on a stricter three-judge proactive-memory benchmark.</span>
+        </div>
+        <div class="card-body">
+          <div class="card-links">
+            <a href="https://openai-memory-agent.azurewebsites.net/demo/" target="_blank" rel="noopener" class="btn">Demo</a>
+            <a href="https://github.com/Adrian-KK/openai-memory-agent" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ INTERACTIVE DEMOS ============ -->
+  <section id="demos" class="section">
     <h2 class="section-heading">Interactive Demos</h2>
     <p class="section-subtitle">交互演示</p>
     <div class="cards-grid">
@@ -40,7 +291,7 @@
         </div>
         <div class="plaque">
           <span class="plaque-title">NeuroBlocks</span>
-          <span class="plaque-desc">Build and train a neural network in the browser, with a live decision-boundary visualisation.</span>
+          <span class="plaque-desc">A zero-setup browser playground where learners drag and drop blocks to build and train neural networks live—with real-time loss curves, decision boundaries, shape validation, one-click failure diagnostics, and side-by-side architecture comparison across three built-in datasets including XOR. Powered by a hand-written vanilla JavaScript MLP forward/backpropagation engine (SGD and Adam) running real training in the browser.</span>
         </div>
         <div class="card-body">
           <div class="card-links">
@@ -87,112 +338,10 @@
     </div>
   </section>
 
-  <!-- ============ AGENTIC SYSTEMS ============ -->
-  <section id="agents" class="section">
-    <h2 class="section-heading">Agentic Systems</h2>
-    <p class="section-subtitle">智能体系统</p>
-    <div class="cards-grid">
-
-      <!-- Card: Memory Agent -->
-      <article class="card">
-        <div class="frame">
-          <img class="card-cover" src="assets/img/cover-memory-agent.webp" alt="Memory Agent demo — card catalog of Alice's memories with salience bars">
-        </div>
-        <div class="plaque">
-          <span class="plaque-title">Memory Agent</span>
-          <span class="plaque-desc">A persistent-memory agent: it decides when to remember, recall and forget, consolidates memories while dreaming, and proves it with benchmarks.</span>
-        </div>
-        <div class="card-body">
-          <div class="card-links">
-            <a href="https://openai-memory-agent.azurewebsites.net/demo/" target="_blank" rel="noopener" class="btn">Demo</a>
-            <a href="https://github.com/Adrian-KK/openai-memory-agent" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
-          </div>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- ============ WEB3 & BLOCKCHAIN ============ -->
-  <section id="web3" class="section">
-    <h2 class="section-heading">Web3 &amp; Blockchain</h2>
-    <p class="section-subtitle">Web3 与区块链</p>
-    <div class="cards-grid">
-
-      <!-- Card: VeilLend -->
-      <article class="card">
-        <div class="frame">
-          <img class="card-cover" src="assets/img/cover-veillend.webp" alt="VeilLend demo — privacy-preserving lending protocol with FHE-encrypted positions">
-        </div>
-        <div class="plaque">
-          <span class="plaque-title">VeilLend</span>
-          <span class="plaque-desc">A privacy-preserving lending protocol on Sepolia; positions stay FHE-encrypted end to end. Three markets: M0 (cWETH to cUSDC), M1 reverse (cUSDC to cWETH), and M2 4x leverage.</span>
-        </div>
-        <div class="card-body">
-          <div class="card-links">
-            <a href="https://veillend.azurewebsites.net" target="_blank" rel="noopener" class="btn">Demo</a>
-            <a href="https://github.com/Adrian-KK/veillend" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
-          </div>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- ============ COMING SOON ============ -->
-  <section id="coming-soon" class="section">
-    <h2 class="section-heading">Coming Soon</h2>
-    <p class="section-subtitle">即将到来</p>
-    <div class="cards-grid">
-
-      <!-- Card: AI Video -->
-      <article class="soon-card">
-        <h3 class="soon-title">AI Video</h3>
-        <p><strong>Coming soon.</strong> A video piece will be added here.</p>
-        <p class="links-placeholder">Links &mdash; to be added.</p>
-      </article>
-
-      <!-- Card: ZRent -->
-      <article class="soon-card">
-        <h3 class="soon-title">ZRent</h3>
-        <p><strong>Coming soon.</strong> A Web3 hackathon project by a six-person team. My part is to be confirmed.</p>
-      </article>
-
-      <!-- Card: Rest Easy -->
-      <article class="soon-card">
-        <h3 class="soon-title">Rest Easy</h3>
-        <p><strong>Coming soon.</strong> Paused. Details will be added here.</p>
-        <p class="links-placeholder">Links &mdash; to be added.</p>
-      </article>
-
-      <!-- Card: NpmGuard -->
-      <article class="soon-card">
-        <h3 class="soon-title">NpmGuard</h3>
-        <p><strong>Coming soon.</strong> Not started yet. Details will be added here.</p>
-        <p class="links-placeholder">Links &mdash; to be added.</p>
-      </article>
-
-      <!-- Card: Fuduoduo AI Workflow -->
-      <article class="soon-card">
-        <h3 class="soon-title">Fuduoduo AI Workflow</h3>
-        <p><strong>Coming soon.</strong> An AI workflow piece. Details will be added here.</p>
-        <p class="links-placeholder">Links &mdash; to be added.</p>
-      </article>
-
-      <!-- Card: Pengbo -->
-      <article class="soon-card">
-        <h3 class="soon-title">Pengbo</h3>
-        <p><strong>Coming soon.</strong> Details will be added here.</p>
-        <p class="links-placeholder">Links &mdash; to be added.</p>
-      </article>
-
-    </div>
-  </section>
-
   <!-- ============ ABOUT ============ -->
   <section id="about" class="section">
     <h2 class="section-heading">About</h2>
-    <p class="about-text">A short personal introduction will be added here.</p>
+    <p class="about-text">I build end-to-end systems across cryptography-backed Web3 protocols, production AI workflows, and browser-based learning tools—focusing on concrete verification, transparent benchmarks, and shipping software that people actually use. I am currently pursuing an MSc in Blockchain at Nanyang Technological University (NTU), expected to graduate in November 2027.</p>
   </section>
 
   <!-- ============ FOOTER / CONTACT ============ -->
@@ -200,7 +349,6 @@
     <div class="footer-inner">
       <div class="footer-links">
         <a href="https://github.com/Adrian-KK" target="_blank" rel="noopener">GitHub</a>
-        <span class="email-placeholder">Email &mdash; to be added.</span>
       </div>
       <p class="copyright">&copy; Yan Jianghao <span id="year"></span></p>
     </div>

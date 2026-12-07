@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>YAN JIANGHAO - Portfolio</title>
+  <title>闫江昊 - 个人作品集</title>
   <link rel="stylesheet" href="assets/css/style.css">
   <style>
     /* Inline SVG covers: same 4:3 box as .card-cover screenshots */
@@ -44,6 +44,111 @@
       color: #4a4f63;
       font-style: normal;
     }
+
+    /* Language toggle in top bar */
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+      color: #8d8577;
+      background-color: transparent;
+      border: 1px solid #c5c0b4;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-toggle:hover {
+      border-color: #1d2440;
+      color: #1d2440;
+    }
+
+    .lang-toggle:focus-visible {
+      outline: 2px solid #1d2440;
+      outline-offset: 2px;
+    }
+
+    .lang-toggle .lang-opt.is-active {
+      color: #1d2440;
+      font-weight: 600;
+    }
+
+    .lang-toggle .lang-sep {
+      color: #c5c0b4;
+    }
+
+    /* English mode: hide Chinese subtitles, keep vertical rhythm */
+    html[lang="en"] .section-subtitle {
+      display: none;
+    }
+
+    html[lang="en"] #work .section-heading,
+    html[lang="en"] #agents .section-heading,
+    html[lang="en"] #demos .section-heading {
+      margin-bottom: 40px;
+    }
+
+    /* Chinese serif fallback */
+    html[lang="zh-CN"] h1,
+    html[lang="zh-CN"] h2,
+    html[lang="zh-CN"] .wordmark,
+    html[lang="zh-CN"] .hero-tagline,
+    html[lang="zh-CN"] .plaque-title {
+      font-family: Georgia, 'Times New Roman', 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+    }
+
+    /* Long-word overflow guard */
+    .card {
+      min-width: 0;
+    }
+
+    .plaque-title,
+    .plaque-desc {
+      overflow-wrap: break-word;
+    }
+
+    @media (max-width: 480px) {
+      .topbar-inner {
+        padding-left: 16px;
+        padding-right: 16px;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .wordmark {
+        font-size: 0.86rem;
+        letter-spacing: 0.05em;
+        white-space: nowrap;
+      }
+      .topbar-right {
+        gap: 12px;
+      }
+      .topbar-nav {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .topbar-nav a {
+        margin-left: 0;
+        font-size: 0.78rem;
+        letter-spacing: 0.03em;
+        white-space: nowrap;
+      }
+      .lang-toggle {
+        font-size: 0.74rem;
+        padding: 4px 8px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -51,41 +156,46 @@
   <!-- ============ TOP BAR ============ -->
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="#" class="wordmark">Yan Jianghao</a>
-      <nav class="topbar-nav" aria-label="Primary navigation">
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
+      <a href="#" class="wordmark" data-i18n="nav.wordmark">闫江昊</a>
+      <div class="topbar-right">
+        <nav class="topbar-nav" aria-label="主导航" data-i18n-aria="nav.aria">
+          <a href="#work" data-i18n="nav.work">作品</a>
+          <a href="#about" data-i18n="nav.about">关于</a>
+          <a href="#contact" data-i18n="nav.contact">联系</a>
+        </nav>
+        <button type="button" id="lang-toggle" class="lang-toggle" data-lang-switcher aria-label="切换为英文">
+          <span class="lang-opt is-active" data-lang-opt="zh">中文</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-opt" data-lang-opt="en">EN</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <!-- ============ HERO ============ -->
   <div class="hero">
-    <h1 class="hero-name">YAN JIANGHAO</h1>
-    <p class="hero-tagline">Builder &nbsp;&middot;&nbsp; AI &nbsp;&middot;&nbsp; Web3</p>
-    <p class="hero-intro">Independent builder working across privacy-preserving Web3 systems, grounded enterprise AI, and interactive developer tools—focused on verifiable engineering from smart-contract cryptography to production deployments.</p>
+    <h1 class="hero-name" data-i18n="hero.name">闫江昊</h1>
+    <p class="hero-tagline" data-i18n="hero.tagline">构建者 &nbsp;&middot;&nbsp; AI &nbsp;&middot;&nbsp; Web3</p>
+    <p class="hero-intro" data-i18n="hero.intro">独立开发者，专注于隐私保护 Web3 系统、有据可依的企业级 AI 与交互式开发工具——注重从智能合约密码学到生产部署的可验证工程实践。</p>
   </div>
 
   <!-- ============ WEB3 & BLOCKCHAIN ============ -->
   <section id="work" class="section">
-    <h2 class="section-heading">Web3 &amp; Blockchain</h2>
-    <p class="section-subtitle">Web3 与区块链</p>
+    <h2 class="section-heading" data-i18n="sec.web3.title">Web3 与区块链</h2>
+    <p class="section-subtitle" data-i18n="sec.web3.sub">Web3 &amp; Blockchain</p>
     <div class="cards-grid">
 
       <!-- Card: VeilLend -->
       <article class="card">
         <div class="frame">
-          <img class="card-cover" src="assets/img/cover-veillend.webp" alt="VeilLend demo — privacy-preserving lending protocol with FHE-encrypted positions">
+          <img class="card-cover" src="assets/img/cover-veillend.webp" alt="VeilLend 演示界面——采用 FHE 加密仓位的隐私借贷协议" data-i18n-alt="card.veillend.alt">
         </div>
         <div class="plaque">
-          <span class="plaque-title">VeilLend</span>
-          <span class="plaque-desc">Most on-chain lending exposes every balance publicly; VeilLend encrypts collateral, debt, and liquidity amounts end-to-end using Fully Homomorphic Encryption (FHE) on Sepolia so only the wallet owner can decrypt their positions. Spans three markets (core lending and up to ~4x leverage), with all 11 contracts verified on Etherscan and 95/95 tests passing.</span>
+          <span class="plaque-title" data-i18n="card.veillend.title">VeilLend</span>
+          <span class="plaque-desc" data-i18n="card.veillend.desc">传统链上借贷的资金余额全程公开；VeilLend 在 Sepolia 测试网上采用全同态加密（FHE）对抵押、债务与流动性金额进行端到端密文处理，仅钱包本人可解密查看仓位。覆盖 3 个市场（基础借贷及最高约 4x 杠杆），11 个合约全部通过 Etherscan 验证，测试 95/95 全部通过。</span>
         </div>
         <div class="card-body">
           <div class="card-links">
-            <a href="https://veillend.azurewebsites.net" target="_blank" rel="noopener" class="btn">Demo</a>
-            <a href="https://github.com/Adrian-KK/veillend" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+            <a href="https://veillend.azurewebsites.net" target="_blank" rel="noopener" class="btn" data-i18n="btn.demo">在线演示</a>
+            <a href="https://github.com/Adrian-KK/veillend" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="btn.github">GitHub</a>
           </div>
         </div>
       </article>
@@ -93,7 +203,7 @@
       <!-- Card: QuantumSafe -->
       <article class="card">
         <div class="frame">
-          <svg class="card-svg" viewBox="0 0 400 300" role="img" aria-label="QuantumSafe migration diagram: Legacy ECDSA, then Hybrid AND requiring ECDSA plus ML-DSA-44, then Post-Quantum FIPS 204; ERC-4337 one-way migration" xmlns="http://www.w3.org/2000/svg">
+          <svg class="card-svg" viewBox="0 0 400 300" role="img" aria-label="QuantumSafe 迁移示意图：从传统 ECDSA，经由同时校验 ECDSA 与 ML-DSA-44 的 Hybrid AND 阶段，单向迁移至后量子 FIPS 204（ERC-4337）" data-i18n-aria="card.quantumsafe.svgAria" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <marker id="qs-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
                 <path d="M0,1 L9,5 L0,9" fill="none" stroke="#1d2440" stroke-width="1.4"/>
@@ -123,13 +233,13 @@
           </svg>
         </div>
         <div class="plaque">
-          <span class="plaque-title">QuantumSafe</span>
-          <span class="plaque-desc">A smart-wallet migration framework that helps Ethereum accounts transition safely to post-quantum security—first requiring both classic ECDSA and post-quantum ML-DSA-44 (FIPS 204) signatures to pass together before moving to post-quantum-only signing (ERC-4337). Phases 1–6 are complete (Phase 7 in progress); benchmarked on a self-hosted Rundler bundler with dual ML-DSA verification at 8,209,027 gas (below the 8,388,608 cap) and 113/113 checks passing.</span>
+          <span class="plaque-title" data-i18n="card.quantumsafe.title">QuantumSafe</span>
+          <span class="plaque-desc" data-i18n="card.quantumsafe.desc">面向以太坊账户的后量子安全智能钱包迁移框架（ERC-4337）——先要求传统 ECDSA 与后量子 ML-DSA-44（FIPS 204）双签名同时验过，再平稳过渡至纯后量子签名。前六阶段已完成（第七阶段进行中）；已在自建 Rundler 打包器完成基准验证，双 ML-DSA 验证消耗 8,209,027 Gas（低于 8,388,608 上限），113/113 项检查全部通过。</span>
         </div>
         <div class="card-body">
           <div class="card-links">
-            <a href="https://github.com/Adrian-KK/quantumsafe" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
-            <span class="status-tag">In Development</span>
+            <a href="https://github.com/Adrian-KK/quantumsafe" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="btn.github">GitHub</a>
+            <span class="status-tag" data-i18n="card.quantumsafe.status">开发中</span>
           </div>
         </div>
       </article>
@@ -137,7 +247,7 @@
       <!-- Card: ZRent -->
       <article class="card">
         <div class="frame">
-          <svg class="card-svg" viewBox="0 0 400 300" role="img" aria-label="ZRent privacy-proof flow: Request, Consent, ZK Proof, Fulfill, Receipt; consent-gated zero-knowledge rental flow" xmlns="http://www.w3.org/2000/svg">
+          <svg class="card-svg" viewBox="0 0 400 300" role="img" aria-label="ZRent 隐私证明流程图：请求、同意、零知识证明、办理、回执；经租客逐次同意的零知识租房流程" data-i18n-aria="card.zrent.svgAria" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <marker id="zr-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                 <path d="M0,1 L9,5 L0,9" fill="none" stroke="#1d2440" stroke-width="1.4"/>
@@ -184,12 +294,12 @@
           </svg>
         </div>
         <div class="plaque">
-          <span class="plaque-title">ZRent</span>
-          <span class="plaque-desc">A privacy-preserving rental platform where tenants verify residency and income brackets without sharing raw addresses or payslips—using consent-gated zero-knowledge proofs across parking, resident reviews, facility booking, and on-chain CCD rent payments. Built as concept originator and backend lead in a 6-person Concordium hackathon team; the full 7-step backend flow is complete with 515/515 tests passing.</span>
+          <span class="plaque-title" data-i18n="card.zrent.title">ZRent</span>
+          <span class="plaque-desc" data-i18n="card.zrent.desc">隐私保护租房平台：租客无需交出住址、工资单等隐私原件，即可凭经本人同意出示的零知识证明核验居住身份与收入区间，覆盖停车资格、住户评价、公共设施预约及链上 CCD 付租。作为 6 人 Concordium 黑客松团队的创意提出者与后端负责人完成全部后端开发，完整 7 步后端流程已跑通，测试 515/515 全部通过。</span>
         </div>
         <div class="card-body">
           <div class="card-links">
-            <span class="status-tag">Backend Complete</span>
+            <span class="status-tag" data-i18n="card.zrent.status">后端已完成</span>
           </div>
         </div>
       </article>
@@ -199,61 +309,22 @@
 
   <!-- ============ AI & AGENTIC SYSTEMS ============ -->
   <section id="agents" class="section">
-    <h2 class="section-heading">AI &amp; Agentic Systems</h2>
-    <p class="section-subtitle">智能体系统</p>
+    <h2 class="section-heading" data-i18n="sec.ai.title">AI 与智能体系统</h2>
+    <p class="section-subtitle" data-i18n="sec.ai.sub">AI &amp; Agentic Systems</p>
     <div class="cards-grid">
 
       <!-- Card: Fuduoduo Sales Training Platform -->
       <article class="card">
         <div class="frame">
-          <!-- FUDUODUO_COVER_INTERIM: replace inline SVG with <img src="assets/img/cover-fuduoduo.webp" alt="Fuduoduo Sales Training Platform"> once browser screenshot of https://fdd-training.eltc.cn is captured -->
-          <svg class="card-svg" viewBox="0 0 400 300" role="img" aria-label="Fuduoduo retrieval-guardrail flow: 3,200+ docs and about 90k chunks feed grounded retrieval, which branches to cited answer, refuse when no evidence, or escalate on conflict" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <marker id="fdd-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M0,1 L9,5 L0,9" fill="none" stroke="#1d2440" stroke-width="1.4"/>
-              </marker>
-            </defs>
-            <rect x="0" y="0" width="400" height="300" fill="#f7f2e8"/>
-            <rect x="10" y="10" width="380" height="280" fill="none" stroke="#c5c0b4" stroke-width="0.8"/>
-
-            <g font-family="Georgia, 'Times New Roman', serif" text-anchor="middle" fill="#1d2440">
-              <!-- source corpus (stacked sheets) -->
-              <rect x="26" y="121" width="92" height="66" fill="#f7f2e8" stroke="#8d8577" stroke-width="0.8"/>
-              <rect x="22" y="117" width="92" height="66" fill="#faf7f0" stroke="#1d2440" stroke-width="1.1"/>
-              <text x="68" y="146" font-size="12">3,200+ Docs</text>
-              <text x="68" y="164" font-size="10" fill="#6b6257">~90k Chunks</text>
-
-              <rect x="146" y="117" width="92" height="66" fill="#faf7f0" stroke="#1d2440" stroke-width="1.1"/>
-              <rect x="150" y="121" width="84" height="58" fill="none" stroke="#7d5636" stroke-width="0.7"/>
-              <text x="192" y="146" font-size="12">Grounded</text>
-              <text x="192" y="163" font-size="12">Retrieval</text>
-
-              <rect x="272" y="56" width="108" height="44" fill="#faf7f0" stroke="#1d2440" stroke-width="1.1"/>
-              <text x="326" y="82" font-size="11.5">Cited Answer</text>
-
-              <rect x="272" y="128" width="108" height="44" fill="#faf7f0" stroke="#1d2440" stroke-width="1.1"/>
-              <text x="326" y="147" font-size="11.5">Refuse</text>
-              <text x="326" y="162" font-size="9.5" fill="#6b6257">(No Evidence)</text>
-
-              <rect x="272" y="200" width="108" height="44" fill="#faf7f0" stroke="#1d2440" stroke-width="1.1"/>
-              <text x="326" y="219" font-size="11.5">Escalate</text>
-              <text x="326" y="234" font-size="9.5" fill="#6b6257">(Conflict)</text>
-            </g>
-            <g fill="none" stroke="#1d2440" stroke-width="1.1">
-              <line x1="119" y1="150" x2="143" y2="150" marker-end="url(#fdd-arrow)"/>
-              <path d="M239,150 H252 V78 H269" marker-end="url(#fdd-arrow)"/>
-              <line x1="239" y1="150" x2="269" y2="150" marker-end="url(#fdd-arrow)"/>
-              <path d="M252,150 V222 H269" marker-end="url(#fdd-arrow)"/>
-            </g>
-          </svg>
+          <img class="card-cover" src="assets/img/cover-fuduoduo.webp" alt="福多多销售学习与训练平台界面——包含沟通实战舱、方案自助餐、业务一本通、销冠拆招与月考训练五个模块" data-i18n-alt="card.fuduoduo.alt">
         </div>
         <div class="plaque">
-          <span class="plaque-title">Fuduoduo Sales Training Platform</span>
-          <span class="plaque-desc">An enterprise sales learning and knowledge platform independently architected, built, and delivered for Beijing Jietong Wuxian Technology, actively used by ~100 sales representatives. Grounded in 3,200+ internal documents (~90,000 evidence chunks), it enforces citation-backed answers, refuses to guess when evidence is missing, and escalates conflicting records to human reviewers.</span>
+          <span class="plaque-title" data-i18n="card.fuduoduo.title">福多多销售学习与训练平台</span>
+          <span class="plaque-desc" data-i18n="card.fuduoduo.desc">为北京捷通无限科技有限公司独立完成架构、开发与交付的企业级销售学习与知识平台，约 100 名销售人员实际使用。知识库沉淀 3,200+ 份内部文档（约 90,000 个证据段），通过证据约束确保回答必须带引用、证据不足时拒绝臆测、资料冲突时转人工复核。</span>
         </div>
         <div class="card-body">
           <div class="card-links">
-            <a href="https://fdd-training.eltc.cn" target="_blank" rel="noopener" class="btn">Live Portal</a>
+            <a href="https://fdd-training.eltc.cn" target="_blank" rel="noopener" class="btn" data-i18n="card.fuduoduo.cta">在线入口</a>
           </div>
         </div>
       </article>
@@ -261,16 +332,16 @@
       <!-- Card: Memory Agent -->
       <article class="card">
         <div class="frame">
-          <img class="card-cover" src="assets/img/cover-memory-agent.webp" alt="Memory Agent demo — card catalog of Alice's memories with salience bars">
+          <img class="card-cover" src="assets/img/cover-memory-agent.webp" alt="Memory Agent 演示界面——展示记忆卡片目录与显著度条" data-i18n-alt="card.memory.alt">
         </div>
         <div class="plaque">
-          <span class="plaque-title">Memory Agent</span>
-          <span class="plaque-desc">An MCP-native AI agent that remembers important context across sessions, surfaces relevant facts automatically, and retires outdated information—deployed live on Azure (Japan East). Evaluated at 1.000 retrieval recall with a 0.000 stale-fact rate, alongside an openly reported 0.60 success rate on a stricter three-judge proactive-memory benchmark.</span>
+          <span class="plaque-title" data-i18n="card.memory.title">Memory Agent</span>
+          <span class="plaque-desc" data-i18n="card.memory.desc">MCP 原生持久记忆 AI Agent，可跨会话记住重要上下文、自动召回相关事实并淘汰过时信息，已部署于 Azure（日本东部）在线运行。检索基准下召回率 1.000、陈旧事实率 0.000；在更严格的三判据主动记忆评测中实测成功率 0.60 并如实公开。</span>
         </div>
         <div class="card-body">
           <div class="card-links">
-            <a href="https://openai-memory-agent.azurewebsites.net/demo/" target="_blank" rel="noopener" class="btn">Demo</a>
-            <a href="https://github.com/Adrian-KK/openai-memory-agent" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+            <a href="https://openai-memory-agent.azurewebsites.net/demo/" target="_blank" rel="noopener" class="btn" data-i18n="btn.demo">在线演示</a>
+            <a href="https://github.com/Adrian-KK/openai-memory-agent" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="btn.github">GitHub</a>
           </div>
         </div>
       </article>
@@ -280,23 +351,23 @@
 
   <!-- ============ INTERACTIVE DEMOS ============ -->
   <section id="demos" class="section">
-    <h2 class="section-heading">Interactive Demos</h2>
-    <p class="section-subtitle">交互演示</p>
+    <h2 class="section-heading" data-i18n="sec.demos.title">交互演示</h2>
+    <p class="section-subtitle" data-i18n="sec.demos.sub">Interactive Demos</p>
     <div class="cards-grid">
 
       <!-- Card: NeuroBlocks -->
       <article class="card">
         <div class="frame">
-          <img class="card-cover" src="assets/img/cover-neuroblocks.webp" alt="NeuroBlocks demo — trained XOR network with loss and accuracy curves">
+          <img class="card-cover" src="assets/img/cover-neuroblocks.webp" alt="NeuroBlocks 演示界面——已完成训练的 XOR 网络及其损失与准确率曲线" data-i18n-alt="card.neuroblocks.alt">
         </div>
         <div class="plaque">
-          <span class="plaque-title">NeuroBlocks</span>
-          <span class="plaque-desc">A zero-setup browser playground where learners drag and drop blocks to build and train neural networks live—with real-time loss curves, decision boundaries, shape validation, one-click failure diagnostics, and side-by-side architecture comparison across three built-in datasets including XOR. Powered by a hand-written vanilla JavaScript MLP forward/backpropagation engine (SGD and Adam) running real training in the browser.</span>
+          <span class="plaque-title" data-i18n="card.neuroblocks.title">NeuroBlocks</span>
+          <span class="plaque-desc" data-i18n="card.neuroblocks.desc">零配置浏览器神经网络游乐场，学习者可像搭积木一样拖拽构建并实时训练网络——支持实时损失曲线、决策边界、形状校验、一键失败诊断及跨内置 3 个数据集（含 XOR）的架构并排对比。底层由原生 JavaScript 手写 MLP 前向与反向传播引擎（支持 SGD 与 Adam）驱动，在浏览器中完成真实训练。</span>
         </div>
         <div class="card-body">
           <div class="card-links">
-            <a href="https://adrian-kk.github.io/neuroblocks/" target="_blank" rel="noopener" class="btn">Demo</a>
-            <a href="https://github.com/Adrian-KK/neuroblocks" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+            <a href="https://adrian-kk.github.io/neuroblocks/" target="_blank" rel="noopener" class="btn" data-i18n="btn.demo">在线演示</a>
+            <a href="https://github.com/Adrian-KK/neuroblocks" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="btn.github">GitHub</a>
           </div>
         </div>
       </article>
@@ -304,16 +375,16 @@
       <!-- Card: Glassbox402 -->
       <article class="card">
         <div class="frame">
-          <img class="card-cover" src="assets/img/cover-glassbox402.webp" alt="Glassbox402 demo — pay-per-call API wrapper with demo wallet">
+          <img class="card-cover" src="assets/img/cover-glassbox402.webp" alt="Glassbox402 演示界面——带演示钱包的按次付费 API 封装" data-i18n-alt="card.glassbox.alt">
         </div>
         <div class="plaque">
-          <span class="plaque-title">Glassbox402</span>
-          <span class="plaque-desc">An x402 pay-per-call API wrapper demo with a revenue dashboard.</span>
+          <span class="plaque-title" data-i18n="card.glassbox.title">Glassbox402</span>
+          <span class="plaque-desc" data-i18n="card.glassbox.desc">基于 x402 协议的按次付费 API 封装演示，附带收益仪表盘。</span>
         </div>
         <div class="card-body">
           <div class="card-links">
-            <a href="https://adrian-kk.github.io/glassbox402/" target="_blank" rel="noopener" class="btn">Demo</a>
-            <a href="https://github.com/Adrian-KK/glassbox402" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+            <a href="https://adrian-kk.github.io/glassbox402/" target="_blank" rel="noopener" class="btn" data-i18n="btn.demo">在线演示</a>
+            <a href="https://github.com/Adrian-KK/glassbox402" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="btn.github">GitHub</a>
           </div>
         </div>
       </article>
@@ -321,16 +392,16 @@
       <!-- Card: WattWhere -->
       <article class="card">
         <div class="frame">
-          <img class="card-cover" src="assets/img/cover-wattwhere.webp" alt="WattWhere demo — Ireland data-centre siting map">
+          <img class="card-cover" src="assets/img/cover-wattwhere.webp" alt="WattWhere 演示界面——爱尔兰数据中心选址地图" data-i18n-alt="card.wattwhere.alt">
         </div>
         <div class="plaque">
-          <span class="plaque-title">WattWhere</span>
-          <span class="plaque-desc">An interactive data-centre siting map over 817 tiles, with weight sensitivity and A/B site comparison.</span>
+          <span class="plaque-title" data-i18n="card.wattwhere.title">WattWhere</span>
+          <span class="plaque-desc" data-i18n="card.wattwhere.desc">覆盖 817 个网格单元的交互式数据中心选址地图，支持权重敏感度分析与 A/B 选址对比。</span>
         </div>
         <div class="card-body">
           <div class="card-links">
-            <a href="https://adrian-kk.github.io/wattwhere/" target="_blank" rel="noopener" class="btn">Demo</a>
-            <a href="https://github.com/Adrian-KK/wattwhere" target="_blank" rel="noopener" class="btn btn-outline">GitHub</a>
+            <a href="https://adrian-kk.github.io/wattwhere/" target="_blank" rel="noopener" class="btn" data-i18n="btn.demo">在线演示</a>
+            <a href="https://github.com/Adrian-KK/wattwhere" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="btn.github">GitHub</a>
           </div>
         </div>
       </article>
@@ -340,20 +411,201 @@
 
   <!-- ============ ABOUT ============ -->
   <section id="about" class="section">
-    <h2 class="section-heading">About</h2>
-    <p class="about-text">I build end-to-end systems across cryptography-backed Web3 protocols, production AI workflows, and browser-based learning tools—focusing on concrete verification, transparent benchmarks, and shipping software that people actually use. I am currently pursuing an MSc in Blockchain at Nanyang Technological University (NTU), expected to graduate in November 2027.</p>
+    <h2 class="section-heading" data-i18n="about.title">关于</h2>
+    <p class="about-text" data-i18n="about.text">我致力于构建端到端系统，横跨基于密码学的 Web3 协议、生产级 AI 工作流与浏览器端学习工具——注重扎实的工程验证、透明的基准评测，以及交付真正有人使用的软件。目前在南洋理工大学（NTU）攻读区块链技术硕士，预计 2027 年 11 月毕业。</p>
   </section>
 
   <!-- ============ FOOTER / CONTACT ============ -->
   <footer id="contact" class="footer">
     <div class="footer-inner">
       <div class="footer-links">
-        <a href="https://github.com/Adrian-KK" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/Adrian-KK" target="_blank" rel="noopener" data-i18n="btn.github">GitHub</a>
       </div>
-      <p class="copyright">&copy; Yan Jianghao <span id="year"></span></p>
+      <p class="copyright">&copy; <span data-i18n="footer.name">闫江昊</span> <span id="year"></span></p>
     </div>
   </footer>
 
+  <script>
+    (function () {
+      var STORAGE_KEY = 'portfolio-lang';
+
+      var I18N = {
+        zh: {
+          'page.title': '闫江昊 - 个人作品集',
+          'nav.wordmark': '闫江昊',
+          'nav.aria': '主导航',
+          'nav.work': '作品',
+          'nav.about': '关于',
+          'nav.contact': '联系',
+          'hero.name': '闫江昊',
+          'hero.tagline': '构建者  ·  AI  ·  Web3',
+          'hero.intro': '独立开发者，专注于隐私保护 Web3 系统、有据可依的企业级 AI 与交互式开发工具——注重从智能合约密码学到生产部署的可验证工程实践。',
+          'sec.web3.title': 'Web3 与区块链',
+          'sec.web3.sub': 'Web3 & Blockchain',
+          'card.veillend.alt': 'VeilLend 演示界面——采用 FHE 加密仓位的隐私借贷协议',
+          'card.veillend.title': 'VeilLend',
+          'card.veillend.desc': '传统链上借贷的资金余额全程公开；VeilLend 在 Sepolia 测试网上采用全同态加密（FHE）对抵押、债务与流动性金额进行端到端密文处理，仅钱包本人可解密查看仓位。覆盖 3 个市场（基础借贷及最高约 4x 杠杆），11 个合约全部通过 Etherscan 验证，测试 95/95 全部通过。',
+          'card.quantumsafe.svgAria': 'QuantumSafe 迁移示意图：从传统 ECDSA，经由同时校验 ECDSA 与 ML-DSA-44 的 Hybrid AND 阶段，单向迁移至后量子 FIPS 204（ERC-4337）',
+          'card.quantumsafe.title': 'QuantumSafe',
+          'card.quantumsafe.desc': '面向以太坊账户的后量子安全智能钱包迁移框架（ERC-4337）——先要求传统 ECDSA 与后量子 ML-DSA-44（FIPS 204）双签名同时验过，再平稳过渡至纯后量子签名。前六阶段已完成（第七阶段进行中）；已在自建 Rundler 打包器完成基准验证，双 ML-DSA 验证消耗 8,209,027 Gas（低于 8,388,608 上限），113/113 项检查全部通过。',
+          'card.quantumsafe.status': '开发中',
+          'card.zrent.svgAria': 'ZRent 隐私证明流程图：请求、同意、零知识证明、办理、回执；经租客逐次同意的零知识租房流程',
+          'card.zrent.title': 'ZRent',
+          'card.zrent.desc': '隐私保护租房平台：租客无需交出住址、工资单等隐私原件，即可凭经本人同意出示的零知识证明核验居住身份与收入区间，覆盖停车资格、住户评价、公共设施预约及链上 CCD 付租。作为 6 人 Concordium 黑客松团队的创意提出者与后端负责人完成全部后端开发，完整 7 步后端流程已跑通，测试 515/515 全部通过。',
+          'card.zrent.status': '后端已完成',
+          'sec.ai.title': 'AI 与智能体系统',
+          'sec.ai.sub': 'AI & Agentic Systems',
+          'card.fuduoduo.alt': '福多多销售学习与训练平台界面——包含沟通实战舱、方案自助餐、业务一本通、销冠拆招与月考训练五个模块',
+          'card.fuduoduo.title': '福多多销售学习与训练平台',
+          'card.fuduoduo.desc': '为北京捷通无限科技有限公司独立完成架构、开发与交付的企业级销售学习与知识平台，约 100 名销售人员实际使用。知识库沉淀 3,200+ 份内部文档（约 90,000 个证据段），通过证据约束确保回答必须带引用、证据不足时拒绝臆测、资料冲突时转人工复核。',
+          'card.fuduoduo.cta': '在线入口',
+          'card.memory.alt': 'Memory Agent 演示界面——展示记忆卡片目录与显著度条',
+          'card.memory.title': 'Memory Agent',
+          'card.memory.desc': 'MCP 原生持久记忆 AI Agent，可跨会话记住重要上下文、自动召回相关事实并淘汰过时信息，已部署于 Azure（日本东部）在线运行。检索基准下召回率 1.000、陈旧事实率 0.000；在更严格的三判据主动记忆评测中实测成功率 0.60 并如实公开。',
+          'sec.demos.title': '交互演示',
+          'sec.demos.sub': 'Interactive Demos',
+          'card.neuroblocks.alt': 'NeuroBlocks 演示界面——已完成训练的 XOR 网络及其损失与准确率曲线',
+          'card.neuroblocks.title': 'NeuroBlocks',
+          'card.neuroblocks.desc': '零配置浏览器神经网络游乐场，学习者可像搭积木一样拖拽构建并实时训练网络——支持实时损失曲线、决策边界、形状校验、一键失败诊断及跨内置 3 个数据集（含 XOR）的架构并排对比。底层由原生 JavaScript 手写 MLP 前向与反向传播引擎（支持 SGD 与 Adam）驱动，在浏览器中完成真实训练。',
+          'card.glassbox.alt': 'Glassbox402 演示界面——带演示钱包的按次付费 API 封装',
+          'card.glassbox.title': 'Glassbox402',
+          'card.glassbox.desc': '基于 x402 协议的按次付费 API 封装演示，附带收益仪表盘。',
+          'card.wattwhere.alt': 'WattWhere 演示界面——爱尔兰数据中心选址地图',
+          'card.wattwhere.title': 'WattWhere',
+          'card.wattwhere.desc': '覆盖 817 个网格单元的交互式数据中心选址地图，支持权重敏感度分析与 A/B 选址对比。',
+          'btn.demo': '在线演示',
+          'btn.github': 'GitHub',
+          'about.title': '关于',
+          'about.text': '我致力于构建端到端系统，横跨基于密码学的 Web3 协议、生产级 AI 工作流与浏览器端学习工具——注重扎实的工程验证、透明的基准评测，以及交付真正有人使用的软件。目前在南洋理工大学（NTU）攻读区块链技术硕士，预计 2027 年 11 月毕业。',
+          'footer.name': '闫江昊',
+          'toggle.aria': '切换为英文'
+        },
+        en: {
+          'page.title': 'YAN JIANGHAO - Portfolio',
+          'nav.wordmark': 'Yan Jianghao',
+          'nav.aria': 'Primary navigation',
+          'nav.work': 'Work',
+          'nav.about': 'About',
+          'nav.contact': 'Contact',
+          'hero.name': 'YAN JIANGHAO',
+          'hero.tagline': 'Builder  ·  AI  ·  Web3',
+          'hero.intro': 'Independent builder working across privacy-preserving Web3 systems, grounded enterprise AI, and interactive developer tools—focused on verifiable engineering from smart-contract cryptography to production deployments.',
+          'sec.web3.title': 'Web3 & Blockchain',
+          'sec.web3.sub': '',
+          'card.veillend.alt': 'VeilLend demo — privacy-preserving lending protocol with FHE-encrypted positions',
+          'card.veillend.title': 'VeilLend',
+          'card.veillend.desc': 'Most on-chain lending exposes every balance publicly; VeilLend encrypts collateral, debt, and liquidity amounts end-to-end using Fully Homomorphic Encryption (FHE) on Sepolia so only the wallet owner can decrypt their positions. Spans three markets (core lending and up to ~4x leverage), with all 11 contracts verified on Etherscan and 95/95 tests passing.',
+          'card.quantumsafe.svgAria': 'QuantumSafe migration diagram: Legacy ECDSA, then Hybrid AND requiring ECDSA plus ML-DSA-44, then Post-Quantum FIPS 204; ERC-4337 one-way migration',
+          'card.quantumsafe.title': 'QuantumSafe',
+          'card.quantumsafe.desc': 'A smart-wallet migration framework that helps Ethereum accounts transition safely to post-quantum security—first requiring both classic ECDSA and post-quantum ML-DSA-44 (FIPS 204) signatures to pass together before moving to post-quantum-only signing (ERC-4337). Phases 1–6 are complete (Phase 7 in progress); benchmarked on a self-hosted Rundler bundler with dual ML-DSA verification at 8,209,027 gas (below the 8,388,608 cap) and 113/113 checks passing.',
+          'card.quantumsafe.status': 'In Development',
+          'card.zrent.svgAria': 'ZRent privacy-proof flow: Request, Consent, ZK Proof, Fulfill, Receipt; consent-gated zero-knowledge rental flow',
+          'card.zrent.title': 'ZRent',
+          'card.zrent.desc': 'A privacy-preserving rental platform where tenants verify residency and income brackets without sharing raw addresses or payslips—using consent-gated zero-knowledge proofs across parking, resident reviews, facility booking, and on-chain CCD rent payments. Built as concept originator and backend lead in a 6-person Concordium hackathon team; the full 7-step backend flow is complete with 515/515 tests passing.',
+          'card.zrent.status': 'Backend Complete',
+          'sec.ai.title': 'AI & Agentic Systems',
+          'sec.ai.sub': '',
+          'card.fuduoduo.alt': 'Fuduoduo Sales Training Platform interface showing five training modules for sales coaching and knowledge practice',
+          'card.fuduoduo.title': 'Fuduoduo Sales Training Platform',
+          'card.fuduoduo.desc': 'An enterprise sales learning and knowledge platform independently architected, built, and delivered for Beijing Jietong Wuxian Technology, actively used by ~100 sales representatives. Grounded in 3,200+ internal documents (~90,000 evidence chunks), it enforces citation-backed answers, refuses to guess when evidence is missing, and escalates conflicting records to human reviewers.',
+          'card.fuduoduo.cta': 'Live Portal',
+          'card.memory.alt': 'Memory Agent demo — card catalog of Alice\'s memories with salience bars',
+          'card.memory.title': 'Memory Agent',
+          'card.memory.desc': 'An MCP-native AI agent that remembers important context across sessions, surfaces relevant facts automatically, and retires outdated information—deployed live on Azure (Japan East). Evaluated at 1.000 retrieval recall with a 0.000 stale-fact rate, alongside an openly reported 0.60 success rate on a stricter three-judge proactive-memory benchmark.',
+          'sec.demos.title': 'Interactive Demos',
+          'sec.demos.sub': '',
+          'card.neuroblocks.alt': 'NeuroBlocks demo — trained XOR network with loss and accuracy curves',
+          'card.neuroblocks.title': 'NeuroBlocks',
+          'card.neuroblocks.desc': 'A zero-setup browser playground where learners drag and drop blocks to build and train neural networks live—with real-time loss curves, decision boundaries, shape validation, one-click failure diagnostics, and side-by-side architecture comparison across three built-in datasets including XOR. Powered by a hand-written vanilla JavaScript MLP forward/backpropagation engine (SGD and Adam) running real training in the browser.',
+          'card.glassbox.alt': 'Glassbox402 demo — pay-per-call API wrapper with demo wallet',
+          'card.glassbox.title': 'Glassbox402',
+          'card.glassbox.desc': 'An x402 pay-per-call API wrapper demo with a revenue dashboard.',
+          'card.wattwhere.alt': 'WattWhere demo — Ireland data-centre siting map',
+          'card.wattwhere.title': 'WattWhere',
+          'card.wattwhere.desc': 'An interactive data-centre siting map over 817 tiles, with weight sensitivity and A/B site comparison.',
+          'btn.demo': 'Demo',
+          'btn.github': 'GitHub',
+          'about.title': 'About',
+          'about.text': 'I build end-to-end systems across cryptography-backed Web3 protocols, production AI workflows, and browser-based learning tools—focusing on concrete verification, transparent benchmarks, and shipping software that people actually use. I am currently pursuing an MSc in Blockchain at Nanyang Technological University (NTU), expected to graduate in November 2027.',
+          'footer.name': 'Yan Jianghao',
+          'toggle.aria': 'Switch language to Chinese'
+        }
+      };
+
+      function getSavedLang() {
+        try {
+          var saved = localStorage.getItem(STORAGE_KEY);
+          if (saved === 'en' || saved === 'zh') {
+            return saved;
+          }
+        } catch (e) {}
+        return 'zh';
+      }
+
+      function saveLang(lang) {
+        try {
+          localStorage.setItem(STORAGE_KEY, lang);
+        } catch (e) {}
+      }
+
+      function applyLang(lang) {
+        lang = (lang === 'en') ? 'en' : 'zh';
+        var dict = I18N[lang];
+        var i, el, key, nodes;
+
+        document.documentElement.lang = (lang === 'zh') ? 'zh-CN' : 'en';
+        document.title = dict['page.title'];
+
+        nodes = document.querySelectorAll('[data-i18n]');
+        for (i = 0; i < nodes.length; i++) {
+          el = nodes[i];
+          key = el.getAttribute('data-i18n');
+          if (Object.prototype.hasOwnProperty.call(dict, key)) {
+            el.textContent = dict[key];
+          }
+        }
+
+        nodes = document.querySelectorAll('[data-i18n-alt]');
+        for (i = 0; i < nodes.length; i++) {
+          el = nodes[i];
+          key = el.getAttribute('data-i18n-alt');
+          if (Object.prototype.hasOwnProperty.call(dict, key)) {
+            el.setAttribute('alt', dict[key]);
+          }
+        }
+
+        nodes = document.querySelectorAll('[data-i18n-aria]');
+        for (i = 0; i < nodes.length; i++) {
+          el = nodes[i];
+          key = el.getAttribute('data-i18n-aria');
+          if (Object.prototype.hasOwnProperty.call(dict, key)) {
+            el.setAttribute('aria-label', dict[key]);
+          }
+        }
+
+        var toggle = document.getElementById('lang-toggle');
+        if (toggle) {
+          toggle.setAttribute('aria-label', dict['toggle.aria']);
+          var zhOpt = toggle.querySelector('[data-lang-opt="zh"]');
+          var enOpt = toggle.querySelector('[data-lang-opt="en"]');
+          if (zhOpt) { zhOpt.classList.toggle('is-active', lang === 'zh'); }
+          if (enOpt) { enOpt.classList.toggle('is-active', lang === 'en'); }
+        }
+      }
+
+      var currentLang = getSavedLang();
+      applyLang(currentLang);
+
+      var toggleBtn = document.getElementById('lang-toggle');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          currentLang = (currentLang === 'zh') ? 'en' : 'zh';
+          saveLang(currentLang);
+          applyLang(currentLang);
+        });
+      }
+    })();
+  </script>
   <script src="assets/js/app.js"></script>
 </body>
 </html>

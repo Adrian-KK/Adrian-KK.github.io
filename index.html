@@ -234,12 +234,12 @@
         </div>
         <div class="plaque">
           <span class="plaque-title" data-i18n="card.quantumsafe.title">QuantumSafe</span>
-          <span class="plaque-desc" data-i18n="card.quantumsafe.desc">面向以太坊账户的后量子安全智能钱包迁移框架（ERC-4337）——先要求传统 ECDSA 与后量子 ML-DSA-44（FIPS 204）双签名同时验过，再平稳过渡至纯后量子签名。前六阶段已完成（第七阶段进行中）；已在自建 Rundler 打包器完成基准验证，双 ML-DSA 验证消耗 8,209,027 Gas（低于 8,388,608 上限），113/113 项检查全部通过。</span>
+          <span class="plaque-desc" data-i18n="card.quantumsafe.desc">面向以太坊账户的后量子安全智能钱包迁移框架（ERC-4337）——先要求传统 ECDSA 与后量子 ML-DSA-44（FIPS 204，封装 fips204 库）双签名同时验过，再平稳过渡至纯后量子签名。前七阶段核心已完成并验收：在真实 Rundler 打包器上完成 tracer 验证，CLI 演示经抓包证明私钥零泄漏，端到端 40/40 笔交易上链、状态比对 56/56 零差异；实测发现双 ML-DSA 的 guardian/轮换操作超出打包目标约 3.8%，已如实记录，留待基准阶段调参。</span>
         </div>
         <div class="card-body">
           <div class="card-links">
             <a href="https://github.com/Adrian-KK/quantumsafe" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="btn.github">GitHub</a>
-            <span class="status-tag" data-i18n="card.quantumsafe.status">开发中</span>
+            <span class="status-tag" data-i18n="card.quantumsafe.status">核心完成</span>
           </div>
         </div>
       </article>
@@ -447,8 +447,8 @@
           'card.veillend.desc': '传统链上借贷的资金余额全程公开；VeilLend 在 Sepolia 测试网上采用全同态加密（FHE）对抵押、债务与流动性金额进行端到端密文处理，仅钱包本人可解密查看仓位。覆盖 3 个市场（基础借贷及最高约 4x 杠杆），11 个合约全部通过 Etherscan 验证，测试 95/95 全部通过。',
           'card.quantumsafe.svgAria': 'QuantumSafe 迁移示意图：从传统 ECDSA，经由同时校验 ECDSA 与 ML-DSA-44 的 Hybrid AND 阶段，单向迁移至后量子 FIPS 204（ERC-4337）',
           'card.quantumsafe.title': 'QuantumSafe',
-          'card.quantumsafe.desc': '面向以太坊账户的后量子安全智能钱包迁移框架（ERC-4337）——先要求传统 ECDSA 与后量子 ML-DSA-44（FIPS 204）双签名同时验过，再平稳过渡至纯后量子签名。前六阶段已完成（第七阶段进行中）；已在自建 Rundler 打包器完成基准验证，双 ML-DSA 验证消耗 8,209,027 Gas（低于 8,388,608 上限），113/113 项检查全部通过。',
-          'card.quantumsafe.status': '开发中',
+          'card.quantumsafe.desc': '面向以太坊账户的后量子安全智能钱包迁移框架（ERC-4337）——先要求传统 ECDSA 与后量子 ML-DSA-44（FIPS 204，封装 fips204 库）双签名同时验过，再平稳过渡至纯后量子签名。前七阶段核心已完成并验收：在真实 Rundler 打包器上完成 tracer 验证，CLI 演示经抓包证明私钥零泄漏，端到端 40/40 笔交易上链、状态比对 56/56 零差异；实测发现双 ML-DSA 的 guardian/轮换操作超出打包目标约 3.8%，已如实记录，留待基准阶段调参。',
+          'card.quantumsafe.status': '核心完成',
           'card.zrent.svgAria': 'ZRent 隐私证明流程图：请求、同意、零知识证明、办理、回执；经租客逐次同意的零知识租房流程',
           'card.zrent.title': 'ZRent',
           'card.zrent.desc': '隐私保护租房平台：租客无需交出住址、工资单等隐私原件，即可凭经本人同意出示的零知识证明核验居住身份与收入区间，覆盖停车资格、住户评价、公共设施预约及链上 CCD 付租。作为 6 人 Concordium 黑客松团队的创意提出者与后端负责人完成全部后端开发，完整 7 步后端流程已跑通，测试 515/515 全部通过。',
@@ -497,8 +497,8 @@
           'card.veillend.desc': 'Most on-chain lending exposes every balance publicly; VeilLend encrypts collateral, debt, and liquidity amounts end-to-end using Fully Homomorphic Encryption (FHE) on Sepolia so only the wallet owner can decrypt their positions. Spans three markets (core lending and up to ~4x leverage), with all 11 contracts verified on Etherscan and 95/95 tests passing.',
           'card.quantumsafe.svgAria': 'QuantumSafe migration diagram: Legacy ECDSA, then Hybrid AND requiring ECDSA plus ML-DSA-44, then Post-Quantum FIPS 204; ERC-4337 one-way migration',
           'card.quantumsafe.title': 'QuantumSafe',
-          'card.quantumsafe.desc': 'A smart-wallet migration framework that helps Ethereum accounts transition safely to post-quantum security—first requiring both classic ECDSA and post-quantum ML-DSA-44 (FIPS 204) signatures to pass together before moving to post-quantum-only signing (ERC-4337). Phases 1–6 are complete (Phase 7 in progress); benchmarked on a self-hosted Rundler bundler with dual ML-DSA verification at 8,209,027 gas (below the 8,388,608 cap) and 113/113 checks passing.',
-          'card.quantumsafe.status': 'In Development',
+          'card.quantumsafe.desc': 'A smart-wallet migration framework that helps Ethereum accounts transition safely to post-quantum security—first requiring both classic ECDSA and post-quantum ML-DSA-44 (FIPS 204, wrapping the fips204 library) signatures to pass together before moving to post-quantum-only signing (ERC-4337). Core Phases 1–7 are complete and accepted: tracer-verified on a real Rundler bundler, packet capture proving zero private-key leakage in the CLI demo, 40/40 end-to-end transactions on-chain with 56/56 state checks matching; dual ML-DSA guardian/rotation operations measured ~3.8% over the bundler packing target, recorded honestly for the benchmark phase.',
+          'card.quantumsafe.status': 'Core Complete',
           'card.zrent.svgAria': 'ZRent privacy-proof flow: Request, Consent, ZK Proof, Fulfill, Receipt; consent-gated zero-knowledge rental flow',
           'card.zrent.title': 'ZRent',
           'card.zrent.desc': 'A privacy-preserving rental platform where tenants verify residency and income brackets without sharing raw addresses or payslips—using consent-gated zero-knowledge proofs across parking, resident reviews, facility booking, and on-chain CCD rent payments. Built as concept originator and backend lead in a 6-person Concordium hackathon team; the full 7-step backend flow is complete with 515/515 tests passing.',

@@ -29,7 +29,7 @@ button{border:0;padding:0;background:none;font:inherit}
 svg{display:block;flex:none}
 .icon{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 .wrap{max-width:836px;width:calc(100% - 88px);margin:auto}
-header,nav,.actions,.summary,.bar,.tabs,.cardtop,.title,.metrics,footer,.dialogbar,.watch,.back,.label,.cv{display:flex;align-items:center}
+header,nav,.actions,.bar,.tabs,.cardtop,.title,.metrics,footer,.dialogbar,.watch,.back,.label,.cv{display:flex;align-items:center}
 header,.bar,footer,.cardtop,.dialogbar{justify-content:space-between}
 header{height:78px;border-bottom:1px solid var(--rule)}
 .brand{font:italic 600 24px/1 Georgia,serif;letter-spacing:-1.2px}
@@ -40,7 +40,7 @@ nav a[aria-current]{font-weight:600;color:var(--red)}
 nav a[aria-current]:after{content:"";position:absolute;bottom:1px;inset-inline:2px;background:currentColor;height:2px}
 nav svg.icon{width:14px}
 nav a:hover,.links a:hover,.back:hover,.watch:hover{color:var(--red)}
-.hero{position:relative;padding:43px 0 36px}
+.hero{position:relative;padding:43px 0 36px;border-bottom:1px solid var(--rule)}
 h1,h2,h3,.role{font-family:var(--serif);line-height:1.3}
 h1{font-size:54px;letter-spacing:.06em;font-weight:700;display:flex;align-items:center;gap:12px}
 .seal{height:30px;width:28px;color:#ae3824;transform:rotate(-5deg);margin-top:7px}
@@ -52,11 +52,7 @@ h1{font-size:54px;letter-spacing:.06em;font-weight:700;display:flex;align-items:
 .cv:first-child{background:var(--ink);color:#fffdf7;border-color:var(--ink)}
 .cv:hover{background:#eee6d6}
 .cv:first-child:hover{background:#50493d}
-.art{position:absolute;width:42%;right:-1%;top:50%;transform:translateY(-48%);color:#383328;z-index:-1}
-.summary{list-style:none;padding:17px 0;margin:0;border-block:1px solid var(--rule);justify-content:space-evenly;font-size:13px;color:#5f5b50}
-.summary li{display:flex;align-items:center;gap:9px;justify-content:center;line-height:1.25;flex:auto}
-.summary li+li{border-left:1px solid var(--rule)}
-.summary b{font:600 21px/1.1 var(--mono);letter-spacing:-.045em;color:var(--red)}
+.art{position:absolute;width:42%;right:0;top:50%;transform:translateY(-48%);color:#383328;z-index:-1}
 .bar{margin:35px 0 13px}
 h2{font-size:28px;letter-spacing:.035em}
 .tabs{gap:5px}
@@ -84,7 +80,6 @@ h3{font-size:26px;font-weight:700;letter-spacing:-.025em}
 .metrics b{font:600 15px/1.4 var(--mono);color:#87412c}
 .shot{width:100%;display:block;border-radius:7px;overflow:hidden;position:relative;cursor:zoom-in;background:#f3ede1;box-shadow:0 0 0 1px #ded5c6}
 .shot img{width:100%;display:block;height:auto}
-#zrent .shot img{aspect-ratio:600/437;object-fit:cover;object-position:top}
 .expand{position:absolute;bottom:7px;right:7px;background:#fffdf7f2;border-radius:5px;padding:5px;color:#302d28;border:1px solid #0002}
 .shot:hover .expand{background:var(--ink);color:white}
 .story{border-top:1px solid #e2dbcc;padding-top:20px;margin-top:24px;display:grid;grid-template-columns:52px 1fr;gap:11px 16px;font-size:14px;line-height:1.8;color:var(--text)}
@@ -93,11 +88,11 @@ dt{font:600 15px/1.7 var(--serif);color:var(--red)}
 .bound b{font-weight:600;margin-right:10px;color:#4c483e}
 footer{padding:12px 0 42px;color:var(--muted);font:14px Georgia,serif}
 .back{gap:6px;font:13px 'Noto Sans SC','Microsoft YaHei',sans-serif}
-dialog{border:none;max-width:96vw;max-height:95dvh;background:var(--paper);color:var(--ink);padding:0 12px 12px;border-radius:10px}
+dialog{width:fit-content;border:none;max-width:96vw;max-height:95dvh;background:var(--paper);color:var(--ink);padding:0 12px 12px;border-radius:10px}
 dialog::backdrop{background:#1e1c18c9}
 body:has(dialog[open]){overflow:hidden}
 .dialogbar{gap:9px;padding:5px 0;min-height:52px;font-size:14px}
-.dialogbar p{margin-right:auto}
+.dialogbar p{margin-right:auto;overflow-wrap:anywhere}.dialogbar button{flex:none;min-height:40px}
 .dialogbar button{padding:7px;border-radius:6px}
 .dialogbar button:hover{background:#e7dfd2}
 #scale{white-space:nowrap;font-size:13px}
@@ -107,10 +102,8 @@ body:has(dialog[open]){overflow:hidden}
 [hidden]{display:none!important}
 @media(max-width:850px){
  .wrap{width:calc(100% - 56px)}
- .art{width:37%;right:-2%}
+ .art{width:37%;right:0}
  .links{column-gap:20px}.links a+a:before{left:-12px}
- .summary li{flex-direction:column;gap:5px}
- .summary{font-size:12px}
  .lede{gap:16px}
  article{padding:23px}
  .role{font-size:21px}
@@ -130,8 +123,6 @@ body:has(dialog[open]){overflow:hidden}
  .art{width:145px;right:0;top:8px;transform:none}
  .actions{gap:10px}
  .cv{padding:0 14px;font-size:13px;min-height:40px}
- .summary{font-size:11px;padding:14px 0}
- .summary b{font-size:17px}
  .bar{margin:27px 0 12px}
  h2{font-size:23px}
  .tabs{gap:2px}
@@ -159,7 +150,6 @@ body:has(dialog[open]){overflow:hidden}
  .art{width:129px;top:12px}
  .brand{font-size:18px}
  .note{font-size:13px;letter-spacing:-.02em}
- .summary{font-size:11px}
  .links{font-size:12.5px}
  .links{column-gap:14px}.links a+a:before{left:-9px}
 }
@@ -169,7 +159,6 @@ body:has(dialog[open]){overflow:hidden}
  .brand{font-size:16px}
  .art{width:108px;top:16px}
  .role{font-size:18px}
- .summary b{font-size:15px}
  .cv{padding:0 11px}
  .tabs button{padding-inline:8px}
  h3{font-size:19px}
@@ -194,7 +183,7 @@ body:has(dialog[open]){overflow:hidden}
 <h1 id="name">闫江昊<svg class="seal" viewBox="0 0 28 30" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M3 2 24 1.7Q26 1.8 26 4L25.6 27 2 28 1.7 4Z"/><path d="M6 24V10m0-5 3 2m2-1.5h11v18h-3m-9-13h8m-8 5h8m-9 5h10"/></g></svg></h1>
 <p class="role">AI Agent 与密码学研究者</p>
 <p class="school">NTU 区块链硕士在读</p>
-<p class="note">实习经历还在积累，项目都是真实上线或可验证的系统。</p>
+<p class="note">从销售陪练到隐私验证，记录项目实现、测试结果和局限。</p>
 <div id="resume" class="actions">
 <a class="cv" href="cv-agent.pdf" download><svg class="icon"><use href="#down"/></svg>Agent 简历</a>
 <a class="cv" href="cv-research.pdf" download><svg class="icon"><use href="#down"/></svg>密码学/研究简历</a>
@@ -252,9 +241,6 @@ body:has(dialog[open]){overflow:hidden}
 </g>
 </svg>
 </section>
-<ul class="summary" aria-label="项目数据">
-<li><b>≈100</b>名销售使用</li><li><b>759</b>个证据段</li><li><b>348/0</b>Forge 通过/失败</li><li><b>98,304</b>次不变量测试</li>
-</ul>
 <section id="projects" aria-labelledby="cases">
 <div class="bar"><h2 id="cases">项目案例</h2>
 <div role="group" aria-label="按赛道筛选" class="tabs"><button data-tag="all" aria-pressed="true">全部</button><button data-tag="agent" aria-pressed="false">Agent</button><button data-tag="crypto" aria-pressed="false">密码学</button></div></div>
@@ -265,13 +251,13 @@ body:has(dialog[open]){overflow:hidden}
     <div>
       <div class="cardtop">
         <div class="title"><span class="emblem"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14M6 9l3 .4M6 12l3 .4M15 9l3-.4M15 12l3-.4"/></svg></span><h3 id="fuduoduo-name">福多多</h3></div>
-        <a class="watch" href="https://fdd-training.eltc.cn" target="_blank" rel="noopener noreferrer" aria-label="打开演示 · 福多多（新窗口）"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>打开演示</a>
+        <a class="watch" href="https://fdd-training.eltc.cn" target="_blank" rel="noopener noreferrer" aria-label="登录入口 · 福多多（新窗口）"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>登录入口</a>
       </div>
       <p class="desc">让销售查得到业务原文，也能模拟客户对话。</p><p class="by">企业销售学习平台 · 知识库问答与陪练开发</p>
       <div class="metrics"><span><b>≈100</b>名销售使用</span><span><b>759</b>个证据段</span></div>
     </div>
     <button class="shot" aria-label="放大福多多截图" aria-haspopup="dialog">
-      <img src="assets/fuduoduo.png" alt="福多多 · 销售训练工作台">
+      <img src="assets/fuduoduo.png" alt="福多多 · 平台登录入口">
       <span class="expand"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
     </button>
   </div>
@@ -288,13 +274,13 @@ body:has(dialog[open]){overflow:hidden}
     <div>
       <div class="cardtop">
         <div class="title"><span class="emblem"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3.5 6v5q0 7 8.5 11 8.5-4 8.5-11V6zM12 11v4"/><circle cx="12" cy="10" r="1.5"/></svg></span><h3 id="quantumsafe-name">QuantumSafe</h3></div>
-        <a class="watch" href="https://youtu.be/x3vCr4yyOF0" target="_blank" rel="noopener noreferrer" aria-label="打开演示 · QuantumSafe（新窗口）"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>打开演示</a>
+        <a class="watch" href="https://adrian-kk.github.io/quantumsafe-demo/" target="_blank" rel="noopener noreferrer" aria-label="打开演示 · QuantumSafe（新窗口）"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>打开演示</a>
       </div>
       <p class="desc">让同一个账户分阶段迁移到抗量子签名。</p><p class="by">抗量子账户抽象 · 合约与三模式演示</p>
       <div class="metrics"><span><b>348/0</b>Forge</span><span><b>98,304</b>invariant</span><span><b>166</b>E2E 断言</span></div>
     </div>
     <button class="shot" aria-label="放大QuantumSafe截图" aria-haspopup="dialog">
-      <img src="assets/quantumsafe.png" alt="QuantumSafe · Guardian 与三种签名模式">
+      <img src="assets/quantumsafe.png" alt="QuantumSafe · 模拟账户首页">
       <span class="expand"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
     </button>
   </div>
@@ -357,13 +343,13 @@ body:has(dialog[open]){overflow:hidden}
     <div>
       <div class="cardtop">
         <div class="title"><span class="emblem"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1" fill="#e5ebef"/><path d="m8.5 13 2.5 2.5 5-6"/></svg></span><h3 id="specguard-name">SpecGuard</h3></div>
-        <a class="watch" href="https://devpost.com/software/specguard-mcp-aruif2" target="_blank" rel="noopener noreferrer" aria-label="打开演示 · SpecGuard（新窗口）"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>打开演示</a>
+        <a class="watch" href="assets/specguard.png" target="_blank" rel="noopener noreferrer" aria-label="查看原图 · SpecGuard（新窗口）"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg>查看原图</a>
       </div>
       <p class="desc">发布前，逐条找出缺少工单支撑的需求。</p><p class="by">Codegeist · MCP 发布就绪度审计</p>
-      <div class="metrics"><span><b>9/12</b>演示需求已关联</span><span><b>已提交</b>评审中</span></div>
+      <div class="metrics"><span><b>9/12</b>演示需求已关联</span><span><b>Codegeist</b>已提交</span></div>
     </div>
     <button class="shot" aria-label="放大SpecGuard截图" aria-haspopup="dialog">
-      <img src="assets/specguard.png" alt="SpecGuard · 需求覆盖检查 · 演示录屏" class="wide">
+      <img src="assets/specguard.png" alt="SpecGuard · Jira 发布审计录屏首屏" >
       <span class="expand"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
     </button>
   </div>
@@ -373,7 +359,7 @@ body:has(dialog[open]){overflow:hidden}
     <dt>评估</dt><dd>演示中 12 条需求有 9 条关联到工单，剩余 3 条可逐条回查。覆盖率单独列出，不参与风险扣分。</dd>
     <dt>沉淀</dt><dd>做上线检查时，给每个结论留一条回到原始需求和工单的路径，方便团队复核。</dd>
   </dl>
-  <p class="bound"><b>边界</b>有关联工单仍需核对实现。Codegeist 已提交，评审中。</p>
+  <p class="bound"><b>边界</b>有关联工单仍需核对实现。配图来自 Jira 演示录屏。</p>
 </article>
 <article id="zrent" data-tags="agent crypto" aria-labelledby="zrent-name" style="--tint:#f2e3d9;--color:#904a32">
   <div class="lede">
@@ -406,7 +392,7 @@ body:has(dialog[open]){overflow:hidden}
         <a class="watch" href="https://christmas-lottery-sjroe2vm.azurewebsites.net/" target="_blank" rel="noopener noreferrer" aria-label="打开演示 · 圣诞抽奖（新窗口）"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>打开演示</a>
       </div>
       <p class="desc">点选圣诞树挂饰，领取专属抽奖编号。</p><p class="by">活动小应用 · 抽奖流程开发与上线</p>
-      <div class="metrics"><span><b>25/50</b>份已抽</span><span><b>1</b>人 1 次</span></div>
+      <div class="metrics"><span>多次实操</span><span>防重复领取</span></div>
     </div>
     <button class="shot" aria-label="放大圣诞抽奖截图" aria-haspopup="dialog">
       <img src="assets/lottery.png" alt="圣诞抽奖 · 圣诞树挂饰选择页">
@@ -416,10 +402,10 @@ body:has(dialog[open]){overflow:hidden}
   <dl class="story">
     <dt>Why</dt><dd>活动里有人会重复点，也有人领完号忘了结果。组织者需要知道还有多少份可领。</dd>
     <dt>How</dt><dd>我把昵称、挂饰和编号关联起来。参与者只能领取一次，开奖后锁定结果。</dd>
-    <dt>评估</dt><dd>活动已实际使用。截至 2026 年 12 月 27 日 15:03，50 份中已抽取 25 份。</dd>
+    <dt>评估</dt><dd>已在实际活动中多次使用，参与者点选挂饰后可领取专属编号。</dd>
     <dt>沉淀</dt><dd>做报名或限量领取时，可以先写清重复点击应该返回什么，再设计确认页面。</dd>
   </dl>
-  <p class="bound"><b>边界</b>这次记录只反映截图时的领取进度，未统计最终参与人数。</p>
+  <p class="bound"><b>边界</b>活动截图已隐藏活动标识和领取进度。</p>
 </article>
 </div>
 </section>

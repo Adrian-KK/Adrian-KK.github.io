@@ -1,0 +1,332 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>业务 AI 助手 · 销售与运营案例</title><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="我帮销售和运营团队，把散落的业务资料做成能查出处、能陪练、知道何时交给人的 AI 助手。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="客户一问，新人怎么答？｜销售与运营 AI 助手">
+<meta property="og:description" content="我帮销售和运营团队，把散落的业务资料做成能查出处、能陪练、知道何时交给人的 AI 助手。">
+<!-- 本地分享图占位，发布前替换为正式绝对地址 -->
+<meta property="og:image" content="assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><link rel="icon" href="assets/mark.svg"><style>*{box-sizing:border-box}
+:root{--ink:#243044;--wood:#8a5a33;--paper:#fff8ea;--gold:#ffc45c;--muted:#455167;--soft:#ffefcf;--deep:#8a5025;--a:#ffbf67;--white:#fffefa}
+body,h1,h2,h3,p,ol,figure{margin:0;padding:0}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;color:var(--ink);background:var(--paper);font-size:26px;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3,b,strong{font-weight:700}
+h1,h2,h3{line-height:1.22}
+h1{font-size:56px;letter-spacing:-1.6px}h2{font-size:38px}
+img,svg{display:block}svg{width:1.2em;height:1.2em;flex:none}
+.sheet{width:1080px;height:1920px;padding:17px;background:repeating-linear-gradient(177deg,#996337 0,#986037 4px,#a87140 6px,#92582e 10px,#aa7340 14px);box-shadow:inset 0 0 0 5px #704223,inset 0 0 0 9px #d6a069;break-after:page}
+.sheet:last-child{break-after:auto}
+main{height:100%;background:var(--paper);border:4px solid #edbf82;outline:3px solid #794824;border-radius:29px;padding:0 30px;position:relative}
+.brand,.cap,.row,.cta,.tags,.flow,.flow li,.bubble{display:flex;align-items:center}
+.brand{color:var(--wood);font-size:24px;letter-spacing:1.7px;font-weight:bold;gap:12px}
+.mark{width:38px}
+em{font-style:normal;background:linear-gradient(transparent 70%,#ffd176 70%,#ffd176 95%,transparent 95%)}
+.hero{height:246px;position:relative;padding:24px 10px 0}
+.hero h1{margin:9px 0 10px}
+.hero p{font-size:25px;line-height:1.49;color:#394357}
+.hello{position:absolute;right:0;top:0;width:290px;height:100%}
+.spark{position:absolute;inset:17% 0 auto auto;width:96%}
+.bubble{border-radius:23px;background:#fff;border:2.8px solid;position:relative;justify-content:center;font-weight:bold}
+.bubble:after{content:'';position:absolute;bottom:-9px;right:14%;background:inherit;width:15px;height:15px;transform:skewX(24deg) rotate(44deg);border-right:inherit;border-bottom:inherit}
+.hello .bubble{position:absolute;left:0;top:34px;transform:rotate(-6deg);font-size:22px;padding:8px 14px;box-shadow:0 4px 0 #eec481}
+.pal{position:relative;aspect-ratio:0.696;overflow:hidden}
+.pal img{width:180%;position:absolute;left:-41%;top:-11%}
+.hello .pal{height:84%;position:absolute;right:12px;top:7%;transform:rotate(6deg)}
+.stack{display:grid;gap:17px}
+.c0{--bg:#fff1df;--a:#ffbe63;--deep:#8a5025}
+.c1{--bg:#f3efff;--a:#c2abff;--deep:#614391}
+.c2{--bg:#eaf4ff;--a:#82c5ff;--deep:#24538c}
+.c3{--bg:#ffede6;--a:#ff9d83;--deep:#913e2e}
+.c4{--bg:#e4f8ef;--a:#82dfb9;--deep:#1c614e}
+.card,.panel{background:var(--bg,#fffefa);border:3px solid var(--ink);border-radius:27px;box-shadow:0 4px 0 var(--ink)}
+.card{height:285px;padding:21px 22px;display:grid;grid-template-columns:294px minmax(0,1fr);gap:0 26px;align-items:center;grid-template-rows:88px 101px 48px}
+.art{overflow:hidden;border:3px solid var(--ink);border-radius:21px;display:flex;position:relative;align-items:center;justify-content:center;isolation:isolate}
+.art img{width:100%;height:100%;object-fit:cover;min-width:0}
+.art0{aspect-ratio:4/3;background:#d9be9f}
+.art1,.art2,.art3{aspect-ratio:312/230}
+.art4{aspect-ratio:4/3;background:#203b5c}
+.art4 img{object-position:50% 0%}
+.card .art{grid-row:1/4;width:100%}
+.row,.cap{justify-content:space-between;gap:8px}
+.row strong{font-size:22px;color:var(--white);background:var(--ink);padding:4px 15px 5px;border-radius:40px;white-space:nowrap}
+.intro p{color:#394557;font-size:24px;margin-top:6px;line-height:1.42}
+.c4 .intro p{font-size:22px;letter-spacing:-.45px}
+.flow{justify-content:space-between;list-style:none;gap:34px}
+.flow li{height:78px;flex:1;flex-direction:column;justify-content:center;border-radius:16px;border:2.5px solid;position:relative;gap:2px;font-size:21px;font-weight:bold;line-height:1.3;background:#fffefa}
+.flow b{border-radius:50%;background:var(--a);font:bold 20px/29px Arial;border:2px solid;min-width:33px;text-align:center}
+.flow li:not(:last-child):after{position:absolute;content:"";background:var(--ink);width:28px;height:16px;clip-path:polygon(0 39%,59% 39%,59% 0,100% 50%,59% 100%,59% 61%,0 61%);left:calc(100% + 5px);top:calc(50% - 8px)}
+.tags{gap:10px;flex-wrap:wrap}
+.tags span{font-size:22px;color:var(--deep);background:#ffffffc9;line-height:1.4;border-radius:50px;border:1.6px solid var(--deep);padding:4px 13px;font-weight:bold;white-space:nowrap}
+.cta{height:84px;justify-content:center;gap:20px;background:var(--ink);color:#fffdf7;border-radius:24px;font-weight:bold;font-size:31px;letter-spacing:1px}
+.cta i{font-style:normal;color:var(--gold);font-family:Arial}
+.cta svg{color:var(--gold)}
+.poster .cta{margin-top:25px}
+@page{size:1080px 1620px;margin:0}
+.by{font-size:1.12em;line-height:1;color:var(--ink);padding-left:.65em;border-left:2px solid #c89356;white-space:nowrap}
+.folio{display:none}
+.poster .c3 .tags{gap:6px}.poster .c3 .tags span{padding-inline:6px}
+.poster .flow li{white-space:nowrap}
+
+.c5{--bg:#eeeaff;--a:#b7a0ff;--deep:#50358c}
+.c6{--bg:#ddf6f2;--a:#68d7c3;--deep:#126259}
+.art{aspect-ratio:4/3;background:white}
+.art img{object-fit:contain}
+.art2{background:#dcedff}
+.flag{position:absolute;bottom:0;right:0;padding:3px .7em;background:var(--ink);color:white;border-radius:12px 0 0 0;font-size:17px;letter-spacing:1px;font-weight:600;line-height:1.5}
+body{font-size:18px;background-color:#f2e4cc;background-image:radial-gradient(#d9c3a3 1px,transparent 1px);background-size:18px 18px;padding:28px 16px}
+.sheet{height:auto;width:100%;max-width:1080px;margin:auto;box-shadow:0 10px 26px #5f361c21,inset 0 0 0 4px #704223,inset 0 0 0 8px #d6a069;border-radius:38px;padding:14px}
+main{padding:0 3.5%;border-radius:27px;height:auto}
+.hero{height:auto;padding:42px 0 38px}
+.brand{font-size:18px;gap:9px}
+.mark{width:30px}
+h1{font-size:clamp(38px,4.6vw,54px)}
+.hero h1{margin:18px 0}
+.hero p{font-size:21px;max-width:65%;line-height:1.7;text-wrap:pretty}
+.hello{height:84%;top:8%;width:31%}
+.hello .pal{height:76%;top:14%;right:4%}
+.hello .bubble{font-size:18px;left:-4%;top:13%}
+nav,footer,dialog>div,.end{display:flex;align-items:center;gap:14px}
+nav{margin-top:24px}
+button,a,summary{font:bold 17px/1.4 inherit;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer;color:inherit;min-height:48px;touch-action:manipulation}
+a,button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;gap:10px;background:var(--ink);color:#fffefa;border:2px solid var(--ink);border-radius:15px;padding:10px 22px}
+button[hidden]{display:none}
+a svg{height:15px;width:15px}
+nav a+a,.end button{background:var(--gold);color:var(--ink)}
+a:hover,button:hover{box-shadow:0 3px 0 var(--wood);transform:translateY(-2px)}
+:focus-visible{outline:4px solid #1762a4;outline-offset:3px}
+.stack{gap:26px}
+.card{height:auto;grid-template-columns:32% minmax(0,1fr);grid-template-rows:auto auto auto auto;padding:28px;gap:16px 28px}
+.card .art{grid-row:1/5}
+.card h2{font-size:32px}
+.row strong{font-size:16px;padding:5px 12px}
+.card p,.c4 .intro p{font-size:18px;line-height:1.6;letter-spacing:0}
+.flow{gap:28px}
+.flow li{font-size:17px;height:72px;border:2px solid;border-radius:14px}
+.flow li:after{max-width:21px}
+.flow b{font-size:16px;min-width:27px;line-height:23px}
+.tags{gap:8px}
+.tags span{font-size:16px;padding:4px 11px}
+.note,details{border-top:1px dashed var(--deep);font-size:16px;line-height:1.7;padding-top:12px}
+.note b{color:var(--deep);margin-right:12px}
+details{padding-top:4px}
+summary{display:flex;align-items:center;justify-content:space-between;color:var(--deep);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font:700 25px Arial}
+details[open] summary:after{content:'−'}
+details p{font-size:16px!important}
+.pair{aspect-ratio:1.22;gap:3px;background:var(--ink)}
+.pair img{width:50%;object-position:center}
+.pair img+img{object-fit:contain;background:#10203a}
+#contact{margin-top:34px;padding:12px 0 0;scroll-margin-top:20px}
+#contact h2{font-size:32px}
+.coop{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}
+.coop>div{border:2px solid;border-radius:21px;padding:16px;background:#fffefa}
+.coop b{background:var(--gold);border:2px solid;display:inline-block;border-radius:50%;text-align:center;font:bold 16px/32px Arial;width:36px;margin-right:8px}
+.coop h3{font-size:20px;display:inline}
+.coop p{margin-top:12px;font-size:17px}
+.end{background:var(--ink);color:white;padding:26px 30px;border-radius:24px;justify-content:space-between}
+.end h3{font-size:24px;margin-bottom:10px}
+.end p{color:var(--paper)}
+[role=status]{font-size:16px;margin-top:8px;color:var(--wood)}
+footer{justify-content:center;padding:10px 0 19px}
+footer a{font-size:16px;background:none;color:var(--wood);border:0}
+dialog{border:3px solid;background:var(--paper);border-radius:22px;color:var(--ink);padding:10px 14px 16px;width:min(96vw,46vh,500px);max-height:96dvh;max-width:96vw}
+dialog>div{justify-content:space-between;padding-bottom:8px;font-size:16px}
+dialog::backdrop{background:#111b2fbd}
+dialog button{font-size:25px;padding:0;width:46px}
+video{display:block;width:100%;max-height:calc(96dvh - 92px);border-radius:12px;background:var(--ink)}
+@media(max-width:950px){
+.card{padding:21px;gap:14px 19px;grid-template-columns:30% minmax(0,1fr)}
+.card h2{font-size:27px}
+.card .art{grid-row:1/4}
+.note,details{grid-column:1/-1}
+.tags span{padding:4px 8px}
+.hello .pal{height:63%;top:25%}
+.hello .bubble{top:7%}
+.hello .spark{top:32%}
+.coop{grid-template-columns:1fr 1fr}
+.intro .row{flex-wrap:wrap}
+.hero p{font-size:19px}
+}
+@media(max-width:780px){
+body{padding:0}
+.sheet{padding:8px;border-radius:0;box-shadow:inset 0 0 0 3px #704223,inset 0 0 0 5px #d6a069}
+main{padding:0 clamp(12px,3.6vw,24px);border:2px solid #edbf82;outline-width:2px;border-radius:18px}
+.hero{padding:24px 2px 26px;max-width:540px;margin:auto}
+.brand{font-size:16px;letter-spacing:.4px;gap:7px}
+.mark{width:27px}
+.hero h1{font-size:clamp(29px,8.3vw,42px);margin:17px 0 14px;line-height:1.34;letter-spacing:-.6px}
+.hero em{display:table}
+.hero p{max-width:none;font-size:17px;line-height:1.7}
+.hello{top:46px;height:112px;width:32%}
+.hello .pal{height:auto;width:66%;top:1%;right:6%}
+.hello .bubble{display:none}
+.hello .spark{top:16%;width:100%}
+nav{margin-top:18px;gap:10px}
+nav a{font-size:16px;padding:8px;flex:1;gap:5px}
+nav .play{flex:1.3}
+.stack{gap:22px}
+.card{display:flex;flex-direction:column;align-items:stretch;gap:16px;padding:19px 15px 13px;border-radius:24px;border:2px solid}
+.card .art{max-width:440px;margin:auto;border-width:2px;border-radius:16px}
+.intro{order:-1}
+.card h2{font-size:clamp(23px,6vw,28px);letter-spacing:-.7px}
+.card .intro p,.c4 .intro p{font-size:16px;margin-top:10px}
+.row strong{font-size:16px;padding:4px 9px}
+.flow{gap:15px}
+.flow li{height:88px;font-size:16px;line-height:1.22;border-radius:13px;padding:4px max(0px,calc((100% - 211px)/8));text-align:center;gap:5px}
+.flow li:not(:last-child):after{left:calc(100% + 3px);width:13px;height:11px;top:48%}
+.flow b{border-width:1.5px;min-width:24px;font-size:16px;line-height:22px}
+.tags{gap:7px}
+.tags span{font-size:16px;font-weight:500;padding:3px 8px}
+.note{padding-bottom:4px}
+.pair{aspect-ratio:1.42}
+#contact{margin-top:26px}
+#contact h2{font-size:27px}
+.coop{grid-template-columns:1fr;margin:20px 0}
+.coop>div{padding:15px 14px}
+.coop p{font-size:16px;margin-top:8px}
+.end{flex-direction:column;align-items:stretch;padding:20px 16px;gap:16px}
+.end h3{font-size:clamp(16px,4.65vw,22px);line-height:1.6;text-wrap:balance}
+.end p{font-size:16px}
+}
+@media(min-width:501px) and (max-width:780px){.hello{height:140px}.hero p{max-width:79%}.hello .pal{width:60%}.card{padding:24px}.flow li{padding:0;height:74px}}
+@media(max-width:355px){.card{padding:16px 10px}.flow{gap:11px}.flow li{padding:2px 4px}.flow li:not(:last-child):after{width:9px}.row strong{font-size:16px}.card h2{font-size:22px}.hello{top:56px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}nav a,button{transition:transform .16s,box-shadow .16s}.hero .pal{animation:wave .7s ease-out}@keyframes wave{0%{transform:rotate(-6deg) translateY(5px)}60%{transform:rotate(9deg)}100%{transform:rotate(6deg)}}}
+
+.hero p,.coop p,.note,.intro p{text-wrap:balance}
+@media(min-width:781px) and (max-width:990px){.hero h1{font-size:36px}.flow li{font-size:16px}.hello .pal{height:auto;width:67%;top:24%}}
+@media(max-width:780px){.hero p{line-height:1.65}.hello .pal{max-height:131px}.intro p{text-wrap:pretty}.flow li{padding:3px 0}.flow li b{flex:none}.flow li{word-break:normal;text-wrap:balance}}
+@media(max-width:500px){.flow li{flex:1 0 0;min-width:0}.flow li span{width:2.15em}}
+
+.hero p span{display:inline-block}
+@media(min-width:781px){.hero p{max-width:68%}.hero p span:nth-child(3){display:inline-block}}
+@media(max-width:500px){.hero p span:first-child{display:inline}.hero p span:nth-child(2){display:inline}.hero p span:nth-child(5){display:inline-block}}
+
+@media(max-width:780px){
+.hero .brand{gap:6px;letter-spacing:0}
+.hero .by{margin-left:auto;padding-left:9px;font-size:17px}
+.c3 .flow li span{width:2.2em}
+.c3 .flow li{min-width:0;flex:1}
+}
+@media(max-width:355px){
+.hero .brand{font-size:14px}.hero .brand .mark{width:20px}
+.c3 .flow{gap:10px}.c3 .flow li span{letter-spacing:-.5px}
+}
+
+@media(max-width:500px){
+.hello{top:53px}
+.card .intro p{text-wrap:balance}
+.c3 .flow li{justify-content:flex-start;padding-top:9px}
+.c3 .flow li span{min-height:2.44em;display:grid;align-content:center}
+.c3 .note{text-wrap:pretty}
+}
+
+.count{display:inline-block}
+.c3 .intro p,.c4 .intro p{text-wrap:pretty}
+
+a.art{cursor:zoom-in;padding:0;gap:0;background-color:white;color:var(--ink);border:2px solid var(--ink);width:100%;border-radius:18px}
+a.art:hover{box-shadow:0 4px var(--ink)}
+a.art>span{position:absolute;left:6px;bottom:6px;font:bold 15px/1.4 "Microsoft YaHei";padding:3px 10px;border-radius:12px;background:#202d42ea;color:white}
+.art .flag{font-size:15px;letter-spacing:0}
+.support{margin-top:48px}
+.support h2{font-size:32px;margin-bottom:22px}
+.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.twins article{display:flex;flex-direction:column;align-items:flex-start;padding:25px;min-width:0}
+.twins h3{font-size:31px}
+.twins article>strong{color:var(--deep);font-size:18px;margin-top:4px}
+.twins .art{margin:19px 0}
+.twins p{font-size:18px;line-height:1.7;padding-bottom:18px}
+.twins .note{width:100%;margin-top:auto}
+#zoom{width:min(1060px,97vw);max-width:97vw;padding:12px 15px}
+#zoom .pan{display:block;overflow:auto;max-height:calc(94dvh - 145px);padding:0;background:#fff;border-radius:12px}
+#zoom #size{width:100%;height:auto;display:block;min-height:0;min-width:100%;border:none;cursor:zoom-in;padding:0;border-radius:0;background:white;transform:none;box-shadow:none}
+#large{width:100%;max-height:calc(94dvh - 145px);object-fit:contain}
+#zoom.actual #size{width:max-content;cursor:zoom-out}
+#zoom.actual #large{max-height:none;width:auto;min-width:100%;max-width:none}
+#zoom #guide{font-size:16px;text-align:center;margin:10px 0 2px;color:var(--muted)}
+#dismiss{flex:none}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:780px){
+.support{margin-top:38px}
+.support h2{font-size:27px;margin-bottom:18px}
+.twins{grid-template-columns:1fr}
+.twins article{padding:18px 15px;border:2px solid;border-radius:24px}
+.twins .art{margin:14px auto;max-width:440px}
+.twins h3{font-size:26px}
+.twins p,.twins article>strong{font-size:16px}
+.twins p{padding-bottom:14px}
+#zoom{padding:10px}
+}
+
+a.art{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 34px;aspect-ratio:auto;justify-items:center;align-content:center;background:var(--ink);color:#fffefa;gap:0}
+a.art img{height:auto;width:100%;grid-column:1/-1;aspect-ratio:4/3;object-fit:contain;align-self:start;background:#fff}
+a.art2 img{background:#dcedff}
+a.art .flag,a.art>span{font:600 16px/1.25 "Microsoft YaHei",sans-serif;position:static;background:none;padding:0 10px;grid-row:2}
+a.art>span{grid-column:2;justify-self:end}
+a.art .flag{color:#ffda88;grid-column:1}
+@media(max-width:500px){
+.hero p{text-wrap:pretty}
+.hero p span:first-child,.hero p span:nth-child(2){display:block}
+.c1 .intro p{text-wrap:pretty}
+}
+</style></head><body> <div class="sheet"><main id="top"><header class="hero"><div class="brand"><img class="mark" src="assets/mark.svg" alt="">AI AGENT　/　业务助手作品集<span class="by">闫江昊</span></div><h1>客户一问，<em>新人怎么答？</em></h1><p><span>我帮销售和运营团队，</span><span>把散落的业务资料做成</span><span>能查出处、</span><span>能陪练、</span><span>知道何时交给人的 AI 助手。</span></p><nav><a href="assets/demo-30s.mp4" class="play"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 2L18 10 4 18Z" fill="currentColor"/></svg>看 40 秒演示</a><a href="#contact">聊需求 ↓</a></nav><div class="hello"><img class="spark" src="assets/spark.svg" alt=""><div class="bubble">有出处吗？</div><div class="pal"><img class="" src="assets/mascot-small.png" alt="福多多吉祥物"></div></div></header>
+<div class="stack"><article class="card c0"><a class="art art0" href="assets/platform.webp" aria-label="放大查看福多多训练模块 · 既有封面"><img class="" src="assets/platform.webp" alt="福多多训练模块 · 既有封面"><small class="flag">既有封面</small><span aria-hidden="true">放大 ↗</span></a><div class="intro"><div class="row"><h2>福多多</h2><strong>企业销售学习平台</strong></div><p>约 100 名销售实际使用，知识库有 759 个证据段。</p></div><ol class="flow"><li><b>1</b><span>资料入库</span></li><li><b>2</b><span>提问查证</span></li><li><b>3</b><span>引用回答</span></li><li><b>4</b><span>陪练评分</span></li></ol><div class="tags"><span>证据不足拒答</span><span>资料冲突转人工</span><span>陪练评分</span></div><details><summary>查看五个训练模块</summary><p>业务一本通 · 沟通实战舱 · 方案自助餐 · 销冠拆招 · 月考训练</p></details></article><article class="card c1"><a class="art art1" href="assets/memory.png" aria-label="放大查看Memory Agent 记忆目录 · 演示用户的活跃与已废弃记录"><img class="" src="assets/memory.png" alt="Memory Agent 记忆目录 · 演示用户的活跃与已废弃记录"><span aria-hidden="true">放大 ↗</span></a><div class="intro"><div class="row"><h2>Memory Agent</h2><strong>记忆验收</strong></div><p>£400 改为 £150，旧预算仍未按预期失效。</p></div><ol class="flow"><li><b>1</b><span>记下预算</span></li><li><b>2</b><span>更新预算</span></li><li><b>3</b><span>再次提问</span></li><li><b>4</b><span>核对旧值</span></li></ol><div class="tags"><span>MCP 持久记忆</span><span>公开测试</span><span>失败复现</span></div><div class="note"><b>验收示例</b>图中是演示用户的记忆目录。另一次预算测试里，回答采用了 £150，存储中仍有旧预算。</div></article><article class="card c2"><a class="art art2" href="assets/guard.svg" aria-label="放大查看SpecGuard 需求清单和盾牌 · 示意图"><img class="" src="assets/guard.svg" alt="SpecGuard 需求清单和盾牌 · 示意图"><small class="flag">项目插画</small><span aria-hidden="true">放大 ↗</span></a><div class="intro"><div class="row"><h2>SpecGuard</h2><strong>发布就绪度审计</strong></div><p>发布前逐条核对需求，标出遗漏和风险。</p></div><ol class="flow"><li><b>1</b><span>读取需求</span></li><li><b>2</b><span>检查覆盖</span></li><li><b>3</b><span>标记风险</span></li><li><b>4</b><span>生成报告</span></li></ol><div class="tags"><span>Go/No-Go 报告</span><span>Codegeist 已提交、评审中</span></div><div class="note"><b>报告用途</b>团队可以对照未覆盖的需求和风险，决定是否发布。</div></article><article class="card c3"><a class="art art3" href="assets/zrent-steps.png" aria-label="放大查看ZRent 租房入门三步 · 收入预检"><img class="" src="assets/zrent-steps.png" alt="ZRent 租房入门三步 · 收入预检"><span aria-hidden="true">放大 ↗</span></a><div class="intro"><div class="row"><h2>ZRent</h2><strong>隐私验证 Agent</strong></div><p>租客只需证明居住与收入区间，<br>不用交工资单原件，也不透露确切收入。</p></div><ol class="flow"><li><b>1</b><span>申请</span></li><li><b>2</b><span>逐次同意</span></li><li><b>3</b><span>ZK 证明</span></li><li><b>4</b><span>业务处理</span></li><li><b>5</b><span>回执</span></li></ol><div class="tags"><span>幂等处理</span><span>两层 ZK 验证</span><span>去标识审计</span></div><div class="note"><b>Concordium 黑客松团队项目</b><br>闫江昊是创意提出者与后端负责人，用 Python 和 FastAPI 开发后端。<span class="count">团队项目共有 515 个测试。</span></div></article><article class="card c4"><a class="art art4" href="assets/lottery.png" aria-label="放大查看圣诞抽奖手机页 · 点选挂饰"><img class="" src="assets/lottery.png" alt="圣诞抽奖手机页 · 点选挂饰"><span aria-hidden="true">放大 ↗</span></a><div class="intro"><div class="row"><h2>圣诞抽奖</h2><strong>已实际使用</strong></div><p>截至 2026-12-27 15:03，线上已抽 25/50 份。</p></div><ol class="flow"><li><b>1</b><span>绑定昵称</span></li><li><b>2</b><span>选择挂饰</span></li><li><b>3</b><span>防止重复</span></li><li><b>4</b><span>给出编号</span></li></ol><div class="tags"><span>一人一次</span><span>专属编号</span><span>后台名单</span><span>开奖锁定</span></div><div class="note"><b>非 AI 小应用</b>参与者点选挂饰领取编号，组织者可以在后台查看名单。</div></article></div>
+<section class="support" aria-labelledby="foundation">
+<h2 id="foundation">密码学底座</h2>
+<div class="twins">
+<article class="panel c5"><h3>QuantumSafe</h3><strong>抗量子账户抽象</strong>
+<a class="art art5" href="assets/quantumsafe.png" aria-label="放大查看QuantumSafe 演示 · Guardian 恢复门限和三模式路径"><img class="" src="assets/quantumsafe.png" alt="QuantumSafe 演示 · Guardian 恢复门限和三模式路径"><span aria-hidden="true">放大 ↗</span></a>
+<p>演示中可以切换 Legacy、Hybrid 和 PQ 三种签名模式。账户恢复需要 Guardian 守护人同意，并等待 48 小时。非托管 relayer 负责转发请求。</p>
+<div class="note"><b>项目测试记录</b><br>Forge 348 通过，0 失败。<br>不变量测试 98,304 次，0 次回退。<br>三模式演示端到端测试共 166 项断言。</div></article>
+<article class="panel c6"><h3>VeilLend</h3><strong>FHE 隐私借贷</strong>
+<a class="art art6" href="assets/veillend.png" aria-label="放大查看VeilLend 测试网 · 借贷市场与密文仓位"><img class="" src="assets/veillend.png" alt="VeilLend 测试网 · 借贷市场与密文仓位"><span aria-hidden="true">放大 ↗</span></a>
+<p>市场价格公开，抵押和借款金额以密文参与计算。打开市场页，旁观者能看到 ETH 报价，看不到用户具体借了多少。</p>
+<div class="note"><b>测试网验证</b><br>已部署到 Sepolia，仅使用测试币。<br>MetaMask 操作流程已验证。<br>截图展示未连接钱包的只读视角。</div></article>
+</div></section>
+<section id="contact"><h2>怎么合作？</h2><div class="coop"><div><b>01</b><h3>定场景</h3><p>你给一句常见问题和一份可用的资料。</p></div><div><b>02</b><h3>做小样</h3><p>我做出能试用的问答或陪练小样。</p></div><div><b>03</b><h3>对照验收</h3><p>一起核对出处、拒答和转人工。</p></div><div><b>04</b><h3>交接</h3><p>交接使用说明和测试记录。</p></div></div>
+<div class="end"><div><h3>回介绍人一句例子 / 请介绍人拉群</h3><p id="example">新人总问退款条件，能让助手指出原文吗？</p></div>
+<button id="copy" hidden>复制例句</button></div><p role="status"></p></section>
+<footer><a href="#top">回到顶部 ↑</a></footer>
+</main></div>
+<dialog aria-label="40 秒静音演示"><div><strong>案例演示 · 静音字幕</strong><button id="close" aria-label="关闭视频">×</button></div>
+<video playsinline muted controls preload="none" src="assets/demo-30s.mp4"></video></dialog>
+<script>
+const q=s=>document.querySelector(s), modal=q('dialog'),movie=q('video'),copy=q('#copy');
+if(modal.showModal)q('.play').onclick=e=>{
+ e.preventDefault();modal.showModal();movie.currentTime=0;movie.play().catch(()=>{});
+};
+q('#close').onclick=()=>modal.close();
+modal.onclose=()=>movie.pause();
+modal.onclick=e=>{if(e.target===modal)modal.close()};
+copy.hidden=false;
+copy.onclick=async()=>{
+ const p=q('#example'), feedback=q('[role=status]');
+ try{await navigator.clipboard.writeText(p.textContent);feedback.textContent='已复制，可以改成自己的问题再回给介绍人。'}
+ catch{const r=document.createRange();r.selectNodeContents(p);const s=window.getSelection();s.removeAllRanges();s.addRange(r);
+ feedback.textContent='例句已选中，请手动复制。'}
+};
+</script><dialog id="zoom" aria-labelledby="caption"><div><strong id="caption"></strong><button id="dismiss" aria-label="关闭大图">×</button></div>
+<div class="pan"><button id="size" aria-label="切换原始尺寸" aria-pressed="false"><img id="large" alt=""></button></div>
+<p id="guide">点图片看原始尺寸</p></dialog>
+<script>
+const zoom=q('#zoom'),large=q('#large'),size=q('#size'),guide=q('#guide');
+if(zoom.showModal)document.querySelectorAll('a.art').forEach(link=>{
+ link.onclick=e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  large.src=link.href;
+  q('#caption').textContent=large.alt=link.querySelector('img').alt;
+  zoom.classList.remove('actual');
+  size.setAttribute('aria-pressed','false');
+  guide.textContent='点图片看原始尺寸';
+  zoom.showModal();
+ };
+});
+size.onclick=()=>{
+ const full=zoom.classList.toggle('actual');
+ size.setAttribute('aria-pressed',String(full));
+ guide.textContent=full?'滑动查看细节，再点图片缩小':'点图片看原始尺寸';
+};
+q('#dismiss').onclick=()=>zoom.close();
+zoom.onclick=e=>{if(e.target===zoom)zoom.close()};
+</script>
+</body></html>

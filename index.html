@@ -1,615 +1,482 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>闫江昊 - 个人作品集</title>
-  <link rel="stylesheet" href="assets/css/style.css">
-  <style>
-    /* Inline SVG covers: same 4:3 box as .card-cover screenshots */
-    .card-svg {
-      width: 100%;
-      height: 100%;
-      aspect-ratio: 4 / 3;
-      display: block;
-      box-shadow: 0 0 0 1px rgba(29, 24, 16, 0.08);
-    }
-
-    /* Low-key, non-interactive status badge (sits where buttons would) */
-    .status-tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      letter-spacing: 0.06em;
-      padding: 6px 15px;
-      color: #6b6257;
-      border: 1px solid #c5c0b4;
-      background-color: transparent;
-      cursor: default;
-      user-select: none;
-    }
-
-    /* Intro and About copy: readable body tone instead of faint italic */
-    .hero-intro {
-      max-width: 640px;
-      margin-left: auto;
-      margin-right: auto;
-      font-size: 0.95rem;
-      line-height: 1.7;
-      color: #6b6257;
-      font-style: normal;
-    }
-
-    .about-text {
-      max-width: 640px;
-      color: #4a4f63;
-      font-style: normal;
-    }
-
-    /* Language toggle in top bar */
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .lang-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 4px 10px;
-      font-family: inherit;
-      font-size: 0.78rem;
-      letter-spacing: 0.04em;
-      line-height: 1.2;
-      color: #8d8577;
-      background-color: transparent;
-      border: 1px solid #c5c0b4;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .lang-toggle:hover {
-      border-color: #1d2440;
-      color: #1d2440;
-    }
-
-    .lang-toggle:focus-visible {
-      outline: 2px solid #1d2440;
-      outline-offset: 2px;
-    }
-
-    .lang-toggle .lang-opt.is-active {
-      color: #1d2440;
-      font-weight: 600;
-    }
-
-    .lang-toggle .lang-sep {
-      color: #c5c0b4;
-    }
-
-    /* English mode: hide Chinese subtitles, keep vertical rhythm */
-    html[lang="en"] .section-subtitle {
-      display: none;
-    }
-
-    html[lang="en"] #work .section-heading,
-    html[lang="en"] #agents .section-heading,
-    html[lang="en"] #demos .section-heading {
-      margin-bottom: 40px;
-    }
-
-    /* Chinese serif fallback */
-    html[lang="zh-CN"] h1,
-    html[lang="zh-CN"] h2,
-    html[lang="zh-CN"] .wordmark,
-    html[lang="zh-CN"] .hero-tagline,
-    html[lang="zh-CN"] .plaque-title {
-      font-family: Georgia, 'Times New Roman', 'Noto Serif SC', 'Songti SC', 'STSong', serif;
-    }
-
-    /* Long-word overflow guard */
-    .card {
-      min-width: 0;
-    }
-
-    .plaque-title,
-    .plaque-desc {
-      overflow-wrap: break-word;
-    }
-
-    @media (max-width: 480px) {
-      .topbar-inner {
-        padding-left: 16px;
-        padding-right: 16px;
-        gap: 8px;
-        flex-wrap: wrap;
-      }
-      .wordmark {
-        font-size: 0.86rem;
-        letter-spacing: 0.05em;
-        white-space: nowrap;
-      }
-      .topbar-right {
-        gap: 12px;
-      }
-      .topbar-nav {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-      }
-      .topbar-nav a {
-        margin-left: 0;
-        font-size: 0.78rem;
-        letter-spacing: 0.03em;
-        white-space: nowrap;
-      }
-      .lang-toggle {
-        font-size: 0.74rem;
-        padding: 4px 8px;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf6ee">
+<meta name="description" content="闫江昊的七个项目案例，涵盖 AI 助手、零知识证明和隐私计算，附演示与测试记录。">
+<title>闫江昊 · AI Agent 与密码学研究者</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="闫江昊 · AI Agent 与密码学研究者">
+<meta property="og:description" content="闫江昊的七个项目案例，涵盖 AI 助手、零知识证明和隐私计算，附演示与测试记录。">
+<meta property="og:image" content="https://adrian-kk.github.io/share.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1920">
+<meta property="og:image:alt" content="闫江昊的 AI Agent 与密码学项目海报">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctitle%3E闫%3C/title%3E%3Crect width='32' height='32' rx='5' fill='%23a53e25'/%3E%3Cpath d='M6 26V11M6 5l3 2m4-1h13v20h-3M12 11h8m-8 5h8m-9 5h10' fill='none' stroke='%23faf6ee' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--paper:#faf6ee;--ink:#282720;--text:#45443c;--muted:#716d62;--rule:#d9d1c1;--red:#a53e25;--serif:Georgia,'Noto Serif SC','Songti SC',SimSun,serif;--mono:Consolas,'SFMono-Regular',monospace}
+*{box-sizing:border-box}
+html{scroll-padding-top:22px}
+body,h1,h2,h3,p,figure,dl,dd{margin:0}
+body{position:relative;background:var(--paper);color:var(--ink);font:15px/1.65 'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif}
+body:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.095;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' width='180' height='180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.77' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.9' filter='url(%23n)'/%3E%3C/svg%3E")}
+::selection{background:#eed0ae;color:#282720}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+button{border:0;padding:0;background:none;font:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+svg{display:block;flex:none}
+.icon{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:836px;width:calc(100% - 88px);margin:auto}
+header,nav,.actions,.summary,.bar,.tabs,.cardtop,.title,.metrics,footer,.dialogbar,.watch,.back,.label,.cv{display:flex;align-items:center}
+header,.bar,footer,.cardtop,.dialogbar{justify-content:space-between}
+header{height:78px;border-bottom:1px solid var(--rule)}
+.brand{font:italic 600 24px/1 Georgia,serif;letter-spacing:-1.2px}
+.brand i{color:var(--red)}
+nav{gap:32px;font-size:14px}
+nav a{display:flex;align-items:center;gap:4px;position:relative;padding:9px 0}
+nav a[aria-current]{font-weight:600;color:var(--red)}
+nav a[aria-current]:after{content:"";position:absolute;bottom:1px;inset-inline:2px;background:currentColor;height:2px}
+nav svg.icon{width:14px}
+nav a:hover,.links a:hover,.back:hover,.watch:hover{color:var(--red)}
+.hero{position:relative;padding:43px 0 36px}
+h1,h2,h3,.role{font-family:var(--serif);line-height:1.3}
+h1{font-size:54px;letter-spacing:.06em;font-weight:700;display:flex;align-items:center;gap:12px}
+.seal{height:30px;width:28px;color:#ae3824;transform:rotate(-5deg);margin-top:7px}
+.role{font-size:23px;letter-spacing:.018em;margin:14px 0 7px;font-weight:600}
+.school{font-size:16px;color:var(--text);letter-spacing:.035em}
+.note{color:var(--muted);margin:13px 0 23px;font-size:14px}
+.actions{gap:12px}
+.cv{gap:9px;border:1px solid #989080;border-radius:6px;min-height:42px;line-height:1.2;padding:0 19px;font-size:14px;font-weight:500;transition:background .16s}
+.cv:first-child{background:var(--ink);color:#fffdf7;border-color:var(--ink)}
+.cv:hover{background:#eee6d6}
+.cv:first-child:hover{background:#50493d}
+.art{position:absolute;width:42%;right:-1%;top:50%;transform:translateY(-48%);color:#383328;z-index:-1}
+.summary{list-style:none;padding:17px 0;margin:0;border-block:1px solid var(--rule);justify-content:space-evenly;font-size:13px;color:#5f5b50}
+.summary li{display:flex;align-items:center;gap:9px;justify-content:center;line-height:1.25;flex:auto}
+.summary li+li{border-left:1px solid var(--rule)}
+.summary b{font:600 21px/1.1 var(--mono);letter-spacing:-.045em;color:var(--red)}
+.bar{margin:35px 0 13px}
+h2{font-size:28px;letter-spacing:.035em}
+.tabs{gap:5px}
+.tabs button{font-size:14px;padding:5px 16px;color:var(--muted);border-radius:20px}
+.tabs button:hover{background:#eee8dc}
+.tabs [aria-pressed=true],.tabs [aria-pressed=true]:hover{color:#fffdf7;background:var(--ink)}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;overflow:hidden;margin:0 0 22px;font-size:14px;color:#504d45}
+.links a{display:flex;align-items:center;position:relative;line-height:1.8}
+.links a+a:before{content:"";width:3px;height:3px;background:#b5aa96;border-radius:50%;position:absolute;left:-16px}
+.links a:focus-visible{outline-offset:-1px}.links a:hover{text-decoration:underline;text-underline-offset:4px}
+article{margin-bottom:24px;padding:28px 30px 23px;border:1px solid var(--rule);background:#fffdf8a8;border-radius:12px}
+article:target{border-color:#be9d80}
+.cardtop{gap:12px}
+.title{gap:13px}
+.emblem{width:42px;height:42px;display:grid;place-items:center;border-radius:10px;background:var(--tint);color:var(--color)}
+.emblem svg{width:25px;height:25px}
+h3{font-size:26px;font-weight:700;letter-spacing:-.025em}
+.watch{font-size:13px;gap:6px;color:#645f54;white-space:nowrap;padding:6px 0}
+.watch .icon{width:18px;height:18px}
+.lede{display:grid;grid-template-columns:minmax(0,1fr) 34%;align-items:center;gap:22px}
+.desc{font-size:16px;margin:15px 0 5px;font-weight:500}
+.by{font-size:13px;color:var(--muted);margin-bottom:19px}
+.metrics{flex-wrap:wrap;gap:7px}
+.metrics span{display:inline-flex;align-items:baseline;gap:5px;border-radius:4px;background:#f5efe4;border:1px solid #e8decd;padding:3px 9px;font-size:12px;color:#635949}
+.metrics b{font:600 15px/1.4 var(--mono);color:#87412c}
+.shot{width:100%;display:block;border-radius:7px;overflow:hidden;position:relative;cursor:zoom-in;background:#f3ede1;box-shadow:0 0 0 1px #ded5c6}
+.shot img{width:100%;display:block;height:auto}
+#zrent .shot img{aspect-ratio:600/437;object-fit:cover;object-position:top}
+.expand{position:absolute;bottom:7px;right:7px;background:#fffdf7f2;border-radius:5px;padding:5px;color:#302d28;border:1px solid #0002}
+.shot:hover .expand{background:var(--ink);color:white}
+.story{border-top:1px solid #e2dbcc;padding-top:20px;margin-top:24px;display:grid;grid-template-columns:52px 1fr;gap:11px 16px;font-size:14px;line-height:1.8;color:var(--text)}
+dt{font:600 15px/1.7 var(--serif);color:var(--red)}
+.bound{margin-top:19px;font-size:13px;color:#645e53;border-left:2px solid #b6a389;padding-left:12px}
+.bound b{font-weight:600;margin-right:10px;color:#4c483e}
+footer{padding:12px 0 42px;color:var(--muted);font:14px Georgia,serif}
+.back{gap:6px;font:13px 'Noto Sans SC','Microsoft YaHei',sans-serif}
+dialog{border:none;max-width:96vw;max-height:95dvh;background:var(--paper);color:var(--ink);padding:0 12px 12px;border-radius:10px}
+dialog::backdrop{background:#1e1c18c9}
+body:has(dialog[open]){overflow:hidden}
+.dialogbar{gap:9px;padding:5px 0;min-height:52px;font-size:14px}
+.dialogbar p{margin-right:auto}
+.dialogbar button{padding:7px;border-radius:6px}
+.dialogbar button:hover{background:#e7dfd2}
+#scale{white-space:nowrap;font-size:13px}
+.viewport{overflow:auto;max-height:calc(92dvh - 72px)}
+.viewport img{display:block;max-width:100%;max-height:calc(92dvh - 72px);margin:auto;cursor:zoom-in}
+.full img{max-width:none;max-height:none;cursor:zoom-out}
+[hidden]{display:none!important}
+@media(max-width:850px){
+ .wrap{width:calc(100% - 56px)}
+ .art{width:37%;right:-2%}
+ .links{column-gap:20px}.links a+a:before{left:-12px}
+ .summary li{flex-direction:column;gap:5px}
+ .summary{font-size:12px}
+ .lede{gap:16px}
+ article{padding:23px}
+ .role{font-size:21px}
+}
+@media(max-width:690px){
+ .wrap{width:calc(100% - 40px)}
+ header{height:63px}
+ .brand{font-size:20px}
+ nav{gap:17px;font-size:13px}
+ nav svg.icon{display:none}
+ .hero{padding:30px 0 25px}
+ h1{font-size:42px;gap:8px}
+ .seal{height:24px;width:22px}
+ .role{font-size:20px;margin:17px 0 6px}
+ .school{font-size:14px}
+ .note{max-width:100%;font-size:13px;margin:10px 0 17px;text-wrap:pretty}
+ .art{width:145px;right:0;top:8px;transform:none}
+ .actions{gap:10px}
+ .cv{padding:0 14px;font-size:13px;min-height:40px}
+ .summary{font-size:11px;padding:14px 0}
+ .summary b{font-size:17px}
+ .bar{margin:27px 0 12px}
+ h2{font-size:23px}
+ .tabs{gap:2px}
+ .tabs button{font-size:13px;padding:5px 12px}
+ .links{font-size:13px;margin-bottom:17px;row-gap:1px}
+ .links{column-gap:16px}.links a+a:before{left:-10px}
+ article{padding:19px 17px;margin-bottom:18px;border-radius:10px}
+ .lede{grid-template-columns:1fr;gap:17px}
+ .emblem{width:34px;height:34px;border-radius:8px}
+ .emblem svg{height:22px;width:22px}
+ .title{gap:9px}
+ .watch{font-size:12px;gap:4px}
+ h3{font-size:22px}
+ .desc{font-size:15px;margin:12px 0 3px}
+ .by{font-size:12px;margin-bottom:13px}
+ .metrics{gap:6px}
+ .metrics span{padding:3px 7px}
+ .metrics b{font-size:14px}
+ .shot img{max-height:430px;object-fit:contain}
+ .story{margin-top:19px;gap:11px;grid-template-columns:39px 1fr;padding-top:16px}
+ .bound{margin-top:15px}
+ .dialogbar{font-size:12px}
+}
+@media(max-width:420px){
+ .art{width:129px;top:12px}
+ .brand{font-size:18px}
+ .note{font-size:13px;letter-spacing:-.02em}
+ .summary{font-size:11px}
+ .links{font-size:12.5px}
+ .links{column-gap:14px}.links a+a:before{left:-9px}
+}
+@media(max-width:374px){
+ .wrap{width:calc(100% - 30px)}
+ nav{gap:10px;font-size:12px}
+ .brand{font-size:16px}
+ .art{width:108px;top:16px}
+ .role{font-size:18px}
+ .summary b{font-size:15px}
+ .cv{padding:0 11px}
+ .tabs button{padding-inline:8px}
+ h3{font-size:19px}
+ .watch{font-size:0;gap:0}
+ .watch svg.icon{width:22px;height:22px}
+}
+</style>
 </head>
-<body>
-
-  <!-- ============ TOP BAR ============ -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a href="#" class="wordmark" data-i18n="nav.wordmark">闫江昊</a>
-      <div class="topbar-right">
-        <nav class="topbar-nav" aria-label="主导航" data-i18n-aria="nav.aria">
-          <a href="#work" data-i18n="nav.work">作品</a>
-          <a href="#about" data-i18n="nav.about">关于</a>
-          <a href="#contact" data-i18n="nav.contact">联系</a>
-        </nav>
-        <button type="button" id="lang-toggle" class="lang-toggle" data-lang-switcher aria-label="切换为英文">
-          <span class="lang-opt is-active" data-lang-opt="zh">中文</span><span class="lang-sep" aria-hidden="true">/</span><span class="lang-opt" data-lang-opt="en">EN</span>
-        </button>
+<body id="home">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path fill="currentColor" stroke="none" d="m10 7 7 5-7 5z"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7m-3 9H4v-6m0 6 7-7"/></symbol>
+</svg>
+<div class="wrap">
+<header>
+<a class="brand" href="#home" lang="en">Jianghao Yan<i>.</i></a>
+<nav aria-label="主导航"><a href="#home" aria-current="page">主页</a><a href="agent/index.html">Agent 接单<svg class="icon" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="#resume">简历下载</a></nav>
+</header>
+<main>
+<section class="hero" aria-labelledby="name">
+<h1 id="name">闫江昊<svg class="seal" viewBox="0 0 28 30" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M3 2 24 1.7Q26 1.8 26 4L25.6 27 2 28 1.7 4Z"/><path d="M6 24V10m0-5 3 2m2-1.5h11v18h-3m-9-13h8m-8 5h8m-9 5h10"/></g></svg></h1>
+<p class="role">AI Agent 与密码学研究者</p>
+<p class="school">NTU 区块链硕士在读</p>
+<p class="note">实习经历还在积累，项目都是真实上线或可验证的系统。</p>
+<div id="resume" class="actions">
+<a class="cv" href="cv-agent.pdf" download><svg class="icon"><use href="#down"/></svg>Agent 简历</a>
+<a class="cv" href="cv-research.pdf" download><svg class="icon"><use href="#down"/></svg>密码学/研究简历</a>
+</div>
+<svg class="art" viewBox="0 0 410 272" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+ <filter id="ink" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".075 .16" numOctaves="3" result="paper"/><feDisplacementMap in="SourceGraphic" in2="paper" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter>
+ <pattern id="scratch" width="4" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(29)"><path d="M.8 0v8m2-3v2" stroke="currentColor" stroke-width=".8"/></pattern>
+ <pattern id="fine" width="3" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(65)"><path d="M0 0v5" stroke="currentColor" stroke-width=".85"/></pattern>
+ <pattern id="key" width="13" height="6" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="11.5" height="4.7" rx="1" fill="#3d382f"/><path d="M1 3.6h9" stroke="#f8ecd9" stroke-width=".45"/></pattern>
+</defs>
+<g filter="url(#ink)" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<path stroke="none" fill="url(#fine)" d="m7 200 92-47 240 37-39 17 102 15-46 11-77-7-65 26z"/>
+<path d="m11 207 64 15m-40-8 93 23m-37-14 36 9m9 5 39 8m64-2 26-7m20-12 69 12m-86-6 34 6m40-21 55 8m-19-7 25 4M48 182l-24-5m30 3-13-2" stroke-width="1.1"/>
+<path d="M77 155 105 39q1-7 10-7l188 26q7 1 5 10l-33 122-9 3Z" fill="url(#scratch)" stroke-width="2"/>
+<path d="m75 155 28-118q1-5 8-4l188 27q6 1 4 9l-33 121Z" fill="#f7efde" stroke-width="2.3"/>
+<path d="m85 149 26-108 183 26-30 113z" fill="#fcf8f0" stroke-width="1.9"/>
+<path d="m86 148 26-106 181 26-3 5-175-26-24 100z" fill="url(#scratch)" stroke-width="1.2"/>
+<path d="m98 143 21-91 167 24M121 48l160 23M97 151l133 23" stroke-width=".75"/>
+<circle cx="204" cy="51" r="1.6" fill="currentColor"/>
+<g transform="matrix(1 .15 -.26 1 127 68)" stroke-width="1.8">
+ <path d="M0 0h141v75H0z" fill="#faf6ee"/>
+ <path d="M0 12h141m0-6h4v73H5v-4" />
+ <path d="M6 7h1m6 0h1m6 0h1" stroke-width="3"/>
+ <path d="M10 25l9 6-9 6m14 0h9" stroke="#af472b" stroke-width="3.4"/>
+ <path d="M13 50h21m6 0h13m-33 7h8m5 0h18m5 0h10m-53 7h14" stroke-width="1.3"/>
+ <g transform="translate(101 43)" stroke-width="1.4">
+ <path d="m0-22 22 12v23L0 24l-22-12v-23Z" fill="url(#fine)"/>
+ <path d="M0 1 22-10 0-22-22-11z" fill="#faf6ee"/>
+ <path d="M0 1v23l-22-12v-23Z" fill="#f8edde"/>
+ <path d="M-11-16 11-4v11M-11-5v11L0 12l11-5M0-11l11 7M0 12v-11"/>
+ <circle r="2.6" cy="1" fill="#ad442b" stroke="none"/>
+ </g>
+</g>
+<path d="M76 155 15 195v6q0 3 6 4l177 38q7 2 12-2l64-47 1-6Z" fill="url(#scratch)" stroke-width="2"/>
+<path d="m76 154-60 41q-3 2 6 4l176 38q6 2 11-2l65-47z" fill="#f6eedc" stroke-width="2.3"/>
+<path d="m75 159-41 28 168 34 45-32z" fill="url(#scratch)" stroke-width="1"/>
+<g transform="matrix(1 .19 -1.34 .931 78 160)">
+ <path d="M0 0h169v30H0z" fill="#fbf4e7"/><path d="M0 0h169v30H0z" fill="url(#key)" stroke="none"/>
+ <path d="M53 24h63v5H53z" fill="#39352d" stroke="#fcf8f0" stroke-width=".8"/>
+</g>
+<path d="m88 202-12 8 55 12 12-9zM174 224l24 5m-18-6 19 4m19 4 10-7m3-2 3-2M88 215l31 7" stroke-width="1.35"/>
+<path d="M306 210q-22-4-23-10c3-16 99-6 100 6q-8 18-77 4Z" fill="url(#scratch)" stroke-width="1.3"/>
+<path d="M332 149q41-23 44 5c2 15-8 29-33 31l1-10q22-1 24-17t-24-1" fill="#f6eedc" stroke-width="2.6"/>
+<path d="M287 140q0-13 35-12t34 13l-5 56q-1 11-31 10t-30-12Z" stroke-width="2.3" fill="#fbf3e3"/>
+<path d="M287 139c4 15 68 16 69 1M290 141c5-13 57-12 63 1" stroke-width="1.6"/>
+<path d="M294 143q11-12 57 0-28 12-57 0" fill="#514031"/>
+<path d="M301 144q9-4 24-3m8 3h8" stroke="#eee1ca" stroke-width="1.4"/>
+<path d="M328 151q17 1 27-9l-4 54q-2 10-27 10z" fill="url(#scratch)" stroke="none"/>
+<path d="M349 148l-4 44m-53-41 2 39m6 6q16 8 44 1" stroke-width="1.15"/>
+<path d="M301 169q0-9 7-7l6 6q10-12 12-2 2 6-13 17-12-11-12-14Z" stroke="#a94729" fill="#b04b2d"/>
+<path d="M320 115c-21-24 23-24 4-52m9 51c-5-11 16-17 6-32m-31 20c-4-9 4-13 5-19" stroke-width="1.6"/>
+<path d="m73 68-19-8m24-1L64 41m22 11-3-16m266 78 14-12m-8 20 18-5" stroke-width="2"/>
+<path d="m45 108 11-3 4-13 3 13 11 3-11 3-3 12-4-12zM284 28l6-2 2-9 3 9 7 2-7 2-3 8-2-8z" stroke="#a9452b" stroke-width="2"/>
+</g>
+</svg>
+</section>
+<ul class="summary" aria-label="项目数据">
+<li><b>≈100</b>名销售使用</li><li><b>759</b>个证据段</li><li><b>348/0</b>Forge 通过/失败</li><li><b>98,304</b>次不变量测试</li>
+</ul>
+<section id="projects" aria-labelledby="cases">
+<div class="bar"><h2 id="cases">项目案例</h2>
+<div role="group" aria-label="按赛道筛选" class="tabs"><button data-tag="all" aria-pressed="true">全部</button><button data-tag="agent" aria-pressed="false">Agent</button><button data-tag="crypto" aria-pressed="false">密码学</button></div></div>
+<div class="links" aria-label="项目索引" role="navigation"></div>
+<div id="cards">
+<article id="fuduoduo" data-tags="agent" aria-labelledby="fuduoduo-name" style="--tint:#f9e7cf;--color:#9c4b19">
+  <div class="lede">
+    <div>
+      <div class="cardtop">
+        <div class="title"><span class="emblem"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14M6 9l3 .4M6 12l3 .4M15 9l3-.4M15 12l3-.4"/></svg></span><h3 id="fuduoduo-name">福多多</h3></div>
+        <a class="watch" href="https://fdd-training.eltc.cn" target="_blank" rel="noopener noreferrer" aria-label="打开演示 · 福多多（新窗口）"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>打开演示</a>
       </div>
+      <p class="desc">让销售查得到业务原文，也能模拟客户对话。</p><p class="by">企业销售学习平台 · 知识库问答与陪练开发</p>
+      <div class="metrics"><span><b>≈100</b>名销售使用</span><span><b>759</b>个证据段</span></div>
     </div>
-  </header>
-
-  <!-- ============ HERO ============ -->
-  <div class="hero">
-    <h1 class="hero-name" data-i18n="hero.name">闫江昊</h1>
-    <p class="hero-tagline" data-i18n="hero.tagline">构建者 &nbsp;&middot;&nbsp; AI &nbsp;&middot;&nbsp; Web3</p>
-    <p class="hero-intro" data-i18n="hero.intro">独立开发者，专注于隐私保护 Web3 系统、有据可依的企业级 AI 与交互式开发工具——注重从智能合约密码学到生产部署的可验证工程实践。</p>
+    <button class="shot" aria-label="放大福多多截图" aria-haspopup="dialog">
+      <img src="assets/fuduoduo.png" alt="福多多 · 销售训练工作台">
+      <span class="expand"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+    </button>
   </div>
-
-  <!-- ============ WEB3 & BLOCKCHAIN ============ -->
-  <section id="work" class="section">
-    <h2 class="section-heading" data-i18n="sec.web3.title">Web3 与区块链</h2>
-    <p class="section-subtitle" data-i18n="sec.web3.sub">Web3 &amp; Blockchain</p>
-    <div class="cards-grid">
-
-      <!-- Card: VeilLend -->
-      <article class="card">
-        <div class="frame">
-          <img class="card-cover" src="assets/img/cover-veillend.webp" alt="VeilLend 演示界面——采用 FHE 加密仓位的隐私借贷协议" data-i18n-alt="card.veillend.alt">
-        </div>
-        <div class="plaque">
-          <span class="plaque-title" data-i18n="card.veillend.title">VeilLend</span>
-          <span class="plaque-desc" data-i18n="card.veillend.desc">传统链上借贷的资金余额全程公开；VeilLend 在 Sepolia 测试网上采用全同态加密（FHE）对抵押、债务与流动性金额进行端到端密文处理，仅钱包本人可解密查看仓位。覆盖 3 个市场（基础借贷及最高约 4x 杠杆），11 个合约全部通过 Etherscan 验证，测试 95/95 全部通过。</span>
-        </div>
-        <div class="card-body">
-          <div class="card-links">
-            <a href="https://veillend.azurewebsites.net" target="_blank" rel="noopener" class="btn" data-i18n="btn.demo">在线演示</a>
-            <a href="https://github.com/Adrian-KK/veillend" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="btn.github">GitHub</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Card: QuantumSafe -->
-      <article class="card">
-        <div class="frame">
-          <svg class="card-svg" viewBox="0 0 400 300" role="img" aria-label="QuantumSafe 迁移示意图：从传统 ECDSA，经由同时校验 ECDSA 与 ML-DSA-44 的 Hybrid AND 阶段，单向迁移至后量子 FIPS 204（ERC-4337）" data-i18n-aria="card.quantumsafe.svgAria" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <marker id="qs-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M0,1 L9,5 L0,9" fill="none" stroke="#1d2440" stroke-width="1.4"/>
-              </marker>
-            </defs>
-            <rect x="0" y="0" width="400" height="300" fill="#f7f2e8"/>
-            <rect x="10" y="10" width="380" height="280" fill="none" stroke="#c5c0b4" stroke-width="0.8"/>
-            <g font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
-              <rect x="20" y="105" width="104" height="80" fill="#faf7f0" stroke="#1d2440" stroke-width="1.1"/>
-              <text x="72" y="141" font-size="14" fill="#1d2440">Legacy</text>
-              <text x="72" y="161" font-size="9.5" fill="#6b6257" letter-spacing="0.6">ECDSA</text>
-
-              <rect x="148" y="105" width="104" height="80" fill="#faf7f0" stroke="#1d2440" stroke-width="1.1"/>
-              <rect x="152" y="109" width="96" height="72" fill="none" stroke="#7d5636" stroke-width="0.7"/>
-              <text x="200" y="141" font-size="14" fill="#1d2440">Hybrid AND</text>
-              <text x="200" y="161" font-size="8.6" fill="#6b6257" letter-spacing="0.2">ECDSA + ML-DSA-44</text>
-
-              <rect x="276" y="105" width="104" height="80" fill="#faf7f0" stroke="#1d2440" stroke-width="1.1"/>
-              <text x="328" y="141" font-size="14" fill="#1d2440">Post-Quantum</text>
-              <text x="328" y="161" font-size="9.5" fill="#6b6257" letter-spacing="0.6">FIPS 204</text>
-
-              <text x="200" y="250" font-size="10" fill="#6b6257" letter-spacing="1.2">ERC-4337 · One-Way Migration</text>
-            </g>
-            <line x1="126" y1="145" x2="145" y2="145" stroke="#1d2440" stroke-width="1.1" marker-end="url(#qs-arrow)"/>
-            <line x1="254" y1="145" x2="273" y2="145" stroke="#1d2440" stroke-width="1.1" marker-end="url(#qs-arrow)"/>
-            <line x1="40" y1="222" x2="360" y2="222" stroke="#8d8577" stroke-width="0.7" stroke-dasharray="3 3"/>
-          </svg>
-        </div>
-        <div class="plaque">
-          <span class="plaque-title" data-i18n="card.quantumsafe.title">QuantumSafe</span>
-          <span class="plaque-desc" data-i18n="card.quantumsafe.desc">面向以太坊账户的后量子安全智能钱包迁移框架（ERC-4337）——先要求传统 ECDSA 与后量子 ML-DSA-44（FIPS 204，封装 fips204 库）双签名同时验过，再平稳过渡至纯后量子签名。前七阶段核心已完成并验收：在真实 Rundler 打包器上完成 tracer 验证，CLI 演示经抓包证明私钥零泄漏，端到端 40/40 笔交易上链、状态比对 56/56 零差异；实测双 ML-DSA guardian/轮换操作超出打包目标约 3.8%，已如实记录并经基准调参。Phase 9R 已完成三模式（Legacy/Hybrid/PQ）Guardian 恢复：17-word Recover.v1 digest 加 48 小时 timelock，任意无托管 relayer 只持 gas、永不接触私钥；forge 320/0、invariant 32,768 次调用 0 revert、负测 35/35，对抗面双线复审 P0=0（8 条 P1 记入 9S）。</span>
-        </div>
-        <div class="card-body">
-          <div class="card-links">
-            <a href="https://adrian-kk.github.io/quantumsafe-demo/" target="_blank" rel="noopener" class="btn" data-i18n="btn.demo">在线演示</a>
-            <a href="https://youtu.be/x3vCr4yyOF0" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="btn.video">介绍视频</a>
-            <a href="https://github.com/Adrian-KK/quantumsafe" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="btn.github">GitHub</a>
-            <span class="status-tag" data-i18n="card.quantumsafe.status">9R 恢复完成</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- Card: ZRent -->
-      <article class="card">
-        <div class="frame">
-          <svg class="card-svg" viewBox="0 0 400 300" role="img" aria-label="ZRent 隐私证明流程图：请求、同意、零知识证明、办理、回执；经租客逐次同意的零知识租房流程" data-i18n-aria="card.zrent.svgAria" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <marker id="zr-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M0,1 L9,5 L0,9" fill="none" stroke="#1d2440" stroke-width="1.4"/>
-              </marker>
-            </defs>
-            <rect x="0" y="0" width="400" height="300" fill="#f7f2e8"/>
-            <rect x="10" y="10" width="380" height="280" fill="none" stroke="#c5c0b4" stroke-width="0.8"/>
-
-            <!-- credential mark above Consent -->
-            <g fill="none" stroke="#7d5636" stroke-width="1">
-              <rect x="114" y="86" width="24" height="17"/>
-              <circle cx="120" cy="94.5" r="3"/>
-              <line x1="126" y1="92" x2="134" y2="92"/>
-              <line x1="126" y1="97" x2="132" y2="97"/>
-            </g>
-            <!-- lock mark above ZK Proof -->
-            <g fill="none" stroke="#7d5636" stroke-width="1">
-              <path d="M194,92 v-5 a6,6 0 0 1 12,0 v5"/>
-              <rect x="190" y="92" width="20" height="14"/>
-              <line x1="200" y1="97" x2="200" y2="101"/>
-            </g>
-
-            <g font-family="Georgia, 'Times New Roman', serif" text-anchor="middle" font-size="11" fill="#1d2440">
-              <rect x="24" y="125" width="56" height="40" fill="#faf7f0" stroke="#1d2440" stroke-width="1.1"/>
-              <text x="52" y="149">Request</text>
-              <rect x="98" y="125" width="56" height="40" fill="#faf7f0" stroke="#1d2440" stroke-width="1.1"/>
-              <text x="126" y="149">Consent</text>
-              <rect x="172" y="125" width="56" height="40" fill="#faf7f0" stroke="#1d2440" stroke-width="1.1"/>
-              <rect x="175" y="128" width="50" height="34" fill="none" stroke="#7d5636" stroke-width="0.7"/>
-              <text x="200" y="149">ZK Proof</text>
-              <rect x="246" y="125" width="56" height="40" fill="#faf7f0" stroke="#1d2440" stroke-width="1.1"/>
-              <text x="274" y="149">Fulfill</text>
-              <rect x="320" y="125" width="56" height="40" fill="#faf7f0" stroke="#1d2440" stroke-width="1.1"/>
-              <text x="348" y="149">Receipt</text>
-            </g>
-            <g stroke="#1d2440" stroke-width="1.1">
-              <line x1="81" y1="145" x2="96" y2="145" marker-end="url(#zr-arrow)"/>
-              <line x1="155" y1="145" x2="170" y2="145" marker-end="url(#zr-arrow)"/>
-              <line x1="229" y1="145" x2="244" y2="145" marker-end="url(#zr-arrow)"/>
-              <line x1="303" y1="145" x2="318" y2="145" marker-end="url(#zr-arrow)"/>
-            </g>
-            <line x1="40" y1="222" x2="360" y2="222" stroke="#8d8577" stroke-width="0.7" stroke-dasharray="3 3"/>
-            <text x="200" y="250" font-family="Georgia, 'Times New Roman', serif" text-anchor="middle" font-size="10" fill="#6b6257" letter-spacing="1">Consent-Gated Zero-Knowledge Rental Flow</text>
-          </svg>
-        </div>
-        <div class="plaque">
-          <span class="plaque-title" data-i18n="card.zrent.title">ZRent</span>
-          <span class="plaque-desc" data-i18n="card.zrent.desc">隐私保护租房平台：租客无需交出住址、工资单等隐私原件，即可凭经本人同意出示的零知识证明核验居住身份与收入区间，覆盖停车资格、住户评价、公共设施预约及链上 CCD 付租。作为 6 人 Concordium 黑客松团队的创意提出者与后端负责人完成全部后端开发，完整 7 步后端流程已跑通，测试 515/515 全部通过。</span>
-        </div>
-        <div class="card-body">
-          <div class="card-links">
-            <span class="status-tag" data-i18n="card.zrent.status">后端已完成</span>
-          </div>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- ============ AI & AGENTIC SYSTEMS ============ -->
-  <section id="agents" class="section">
-    <h2 class="section-heading" data-i18n="sec.ai.title">AI 与智能体系统</h2>
-    <p class="section-subtitle" data-i18n="sec.ai.sub">AI &amp; Agentic Systems</p>
-    <div class="cards-grid">
-
-      <!-- Card: Fuduoduo Sales Training Platform -->
-      <article class="card">
-        <div class="frame">
-          <img class="card-cover" src="assets/img/cover-fuduoduo.webp" alt="福多多销售学习与训练平台界面——包含沟通实战舱、方案自助餐、业务一本通、销冠拆招与月考训练五个模块" data-i18n-alt="card.fuduoduo.alt">
-        </div>
-        <div class="plaque">
-          <span class="plaque-title" data-i18n="card.fuduoduo.title">福多多销售学习与训练平台</span>
-          <span class="plaque-desc" data-i18n="card.fuduoduo.desc">为北京捷通无限科技有限公司独立完成架构、开发与交付的企业级销售学习与知识平台，约 100 名销售人员实际使用。知识库沉淀 3,200+ 份内部文档（约 90,000 个证据段），通过证据约束确保回答必须带引用、证据不足时拒绝臆测、资料冲突时转人工复核。</span>
-        </div>
-        <div class="card-body">
-          <div class="card-links">
-            <a href="https://fdd-training.eltc.cn" target="_blank" rel="noopener" class="btn" data-i18n="card.fuduoduo.cta">在线入口</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Card: Memory Agent -->
-      <article class="card">
-        <div class="frame">
-          <img class="card-cover" src="assets/img/cover-memory-agent.webp" alt="Memory Agent 演示界面——展示记忆卡片目录与显著度条" data-i18n-alt="card.memory.alt">
-        </div>
-        <div class="plaque">
-          <span class="plaque-title" data-i18n="card.memory.title">Memory Agent</span>
-          <span class="plaque-desc" data-i18n="card.memory.desc">MCP 原生持久记忆 AI Agent，可跨会话记住重要上下文、自动召回相关事实并淘汰过时信息，已部署于 Azure（日本东部）在线运行。检索基准下召回率 1.000、陈旧事实率 0.000；在更严格的三判据主动记忆评测中实测成功率 0.60 并如实公开。</span>
-        </div>
-        <div class="card-body">
-          <div class="card-links">
-            <a href="https://openai-memory-agent.azurewebsites.net/demo/" target="_blank" rel="noopener" class="btn" data-i18n="btn.demo">在线演示</a>
-            <a href="https://github.com/Adrian-KK/openai-memory-agent" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="btn.github">GitHub</a>
-          </div>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- ============ INTERACTIVE DEMOS ============ -->
-  <section id="demos" class="section">
-    <h2 class="section-heading" data-i18n="sec.demos.title">交互演示</h2>
-    <p class="section-subtitle" data-i18n="sec.demos.sub">Interactive Demos</p>
-    <div class="cards-grid">
-
-      <!-- Card: NeuroBlocks -->
-      <article class="card">
-        <div class="frame">
-          <img class="card-cover" src="assets/img/cover-neuroblocks.webp" alt="NeuroBlocks 演示界面——已完成训练的 XOR 网络及其损失与准确率曲线" data-i18n-alt="card.neuroblocks.alt">
-        </div>
-        <div class="plaque">
-          <span class="plaque-title" data-i18n="card.neuroblocks.title">NeuroBlocks</span>
-          <span class="plaque-desc" data-i18n="card.neuroblocks.desc">零配置浏览器神经网络游乐场，学习者可像搭积木一样拖拽构建并实时训练网络——支持实时损失曲线、决策边界、形状校验、一键失败诊断及跨内置 3 个数据集（含 XOR）的架构并排对比。底层由原生 JavaScript 手写 MLP 前向与反向传播引擎（支持 SGD 与 Adam）驱动，在浏览器中完成真实训练。</span>
-        </div>
-        <div class="card-body">
-          <div class="card-links">
-            <a href="https://adrian-kk.github.io/neuroblocks/" target="_blank" rel="noopener" class="btn" data-i18n="btn.demo">在线演示</a>
-            <a href="https://github.com/Adrian-KK/neuroblocks" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="btn.github">GitHub</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Card: Glassbox402 -->
-      <article class="card">
-        <div class="frame">
-          <img class="card-cover" src="assets/img/cover-glassbox402.webp" alt="Glassbox402 演示界面——带演示钱包的按次付费 API 封装" data-i18n-alt="card.glassbox.alt">
-        </div>
-        <div class="plaque">
-          <span class="plaque-title" data-i18n="card.glassbox.title">Glassbox402</span>
-          <span class="plaque-desc" data-i18n="card.glassbox.desc">基于 x402 协议的按次付费 API 封装演示，附带收益仪表盘。</span>
-        </div>
-        <div class="card-body">
-          <div class="card-links">
-            <a href="https://adrian-kk.github.io/glassbox402/" target="_blank" rel="noopener" class="btn" data-i18n="btn.demo">在线演示</a>
-            <a href="https://github.com/Adrian-KK/glassbox402" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="btn.github">GitHub</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Card: WattWhere -->
-      <article class="card">
-        <div class="frame">
-          <img class="card-cover" src="assets/img/cover-wattwhere.webp" alt="WattWhere 演示界面——爱尔兰数据中心选址地图" data-i18n-alt="card.wattwhere.alt">
-        </div>
-        <div class="plaque">
-          <span class="plaque-title" data-i18n="card.wattwhere.title">WattWhere</span>
-          <span class="plaque-desc" data-i18n="card.wattwhere.desc">覆盖 817 个网格单元的交互式数据中心选址地图，支持权重敏感度分析与 A/B 选址对比。</span>
-        </div>
-        <div class="card-body">
-          <div class="card-links">
-            <a href="https://adrian-kk.github.io/wattwhere/" target="_blank" rel="noopener" class="btn" data-i18n="btn.demo">在线演示</a>
-            <a href="https://github.com/Adrian-KK/wattwhere" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="btn.github">GitHub</a>
-          </div>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- ============ ABOUT ============ -->
-  <section id="about" class="section">
-    <h2 class="section-heading" data-i18n="about.title">关于</h2>
-    <p class="about-text" data-i18n="about.text">我致力于构建端到端系统，横跨基于密码学的 Web3 协议、生产级 AI 工作流与浏览器端学习工具——注重扎实的工程验证、透明的基准评测，以及交付真正有人使用的软件。目前在南洋理工大学（NTU）攻读区块链技术硕士，预计 2027 年 11 月毕业。</p>
-  </section>
-
-  <!-- ============ FOOTER / CONTACT ============ -->
-  <footer id="contact" class="footer">
-    <div class="footer-inner">
-      <div class="footer-links">
-        <a href="https://github.com/Adrian-KK" target="_blank" rel="noopener" data-i18n="btn.github">GitHub</a>
+  <dl class="story">
+    <dt>Why</dt><dd>客户问「你们的服务费为什么贵？」新人既要查清服务范围，又得想好怎么解释。</dd>
+    <dt>How</dt><dd>我把查资料和练对话分开。问答先找原文并标明出处，陪练则模拟客户追问，结束后再复盘。</dd>
+    <dt>评估</dt><dd>约 100 名销售实际用过平台。知识库有 759 个证据段，核对回答时可以逐段回看原文。</dd>
+    <dt>沉淀</dt><dd>换到客服场景，我也会把「缺资料」和「资料冲突」分开处理，前者拒答，后者交给人核对。</dd>
+  </dl>
+  <p class="bound"><b>边界</b>使用人数和证据段数量反映覆盖范围，无法据此推断销售转化率。</p>
+</article>
+<article id="quantumsafe" data-tags="crypto" aria-labelledby="quantumsafe-name" style="--tint:#e8e9df;--color:#495b3e">
+  <div class="lede">
+    <div>
+      <div class="cardtop">
+        <div class="title"><span class="emblem"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3.5 6v5q0 7 8.5 11 8.5-4 8.5-11V6zM12 11v4"/><circle cx="12" cy="10" r="1.5"/></svg></span><h3 id="quantumsafe-name">QuantumSafe</h3></div>
+        <a class="watch" href="https://youtu.be/x3vCr4yyOF0" target="_blank" rel="noopener noreferrer" aria-label="打开演示 · QuantumSafe（新窗口）"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>打开演示</a>
       </div>
-      <p class="copyright">&copy; <span data-i18n="footer.name">闫江昊</span> <span id="year"></span></p>
+      <p class="desc">让同一个账户分阶段迁移到抗量子签名。</p><p class="by">抗量子账户抽象 · 合约与三模式演示</p>
+      <div class="metrics"><span><b>348/0</b>Forge</span><span><b>98,304</b>invariant</span><span><b>166</b>E2E 断言</span></div>
     </div>
-  </footer>
-
-  <script>
-    (function () {
-      var STORAGE_KEY = 'portfolio-lang';
-
-      var I18N = {
-        zh: {
-          'page.title': '闫江昊 - 个人作品集',
-          'nav.wordmark': '闫江昊',
-          'nav.aria': '主导航',
-          'nav.work': '作品',
-          'nav.about': '关于',
-          'nav.contact': '联系',
-          'hero.name': '闫江昊',
-          'hero.tagline': '构建者  ·  AI  ·  Web3',
-          'hero.intro': '独立开发者，专注于隐私保护 Web3 系统、有据可依的企业级 AI 与交互式开发工具——注重从智能合约密码学到生产部署的可验证工程实践。',
-          'sec.web3.title': 'Web3 与区块链',
-          'sec.web3.sub': 'Web3 & Blockchain',
-          'card.veillend.alt': 'VeilLend 演示界面——采用 FHE 加密仓位的隐私借贷协议',
-          'card.veillend.title': 'VeilLend',
-          'card.veillend.desc': '传统链上借贷的资金余额全程公开；VeilLend 在 Sepolia 测试网上采用全同态加密（FHE）对抵押、债务与流动性金额进行端到端密文处理，仅钱包本人可解密查看仓位。覆盖 3 个市场（基础借贷及最高约 4x 杠杆），11 个合约全部通过 Etherscan 验证，测试 95/95 全部通过。',
-          'card.quantumsafe.svgAria': 'QuantumSafe 迁移示意图：从传统 ECDSA，经由同时校验 ECDSA 与 ML-DSA-44 的 Hybrid AND 阶段，单向迁移至后量子 FIPS 204（ERC-4337）',
-          'card.quantumsafe.title': 'QuantumSafe',
-          'card.quantumsafe.desc': '面向以太坊账户的后量子安全智能钱包迁移框架（ERC-4337）——先要求传统 ECDSA 与后量子 ML-DSA-44（FIPS 204，封装 fips204 库）双签名同时验过，再平稳过渡至纯后量子签名。前七阶段核心已完成并验收：在真实 Rundler 打包器上完成 tracer 验证，CLI 演示经抓包证明私钥零泄漏，端到端 40/40 笔交易上链、状态比对 56/56 零差异；实测双 ML-DSA guardian/轮换操作超出打包目标约 3.8%，已如实记录并经基准调参。Phase 9R 已完成三模式（Legacy/Hybrid/PQ）Guardian 恢复：17-word Recover.v1 digest 加 48 小时 timelock，任意无托管 relayer 只持 gas、永不接触私钥；forge 320/0、invariant 32,768 次调用 0 revert、负测 35/35，对抗面双线复审 P0=0（8 条 P1 记入 9S）。',
-          'card.quantumsafe.status': '9R 恢复完成',
-          'card.zrent.svgAria': 'ZRent 隐私证明流程图：请求、同意、零知识证明、办理、回执；经租客逐次同意的零知识租房流程',
-          'card.zrent.title': 'ZRent',
-          'card.zrent.desc': '隐私保护租房平台：租客无需交出住址、工资单等隐私原件，即可凭经本人同意出示的零知识证明核验居住身份与收入区间，覆盖停车资格、住户评价、公共设施预约及链上 CCD 付租。作为 6 人 Concordium 黑客松团队的创意提出者与后端负责人完成全部后端开发，完整 7 步后端流程已跑通，测试 515/515 全部通过。',
-          'card.zrent.status': '后端已完成',
-          'sec.ai.title': 'AI 与智能体系统',
-          'sec.ai.sub': 'AI & Agentic Systems',
-          'card.fuduoduo.alt': '福多多销售学习与训练平台界面——包含沟通实战舱、方案自助餐、业务一本通、销冠拆招与月考训练五个模块',
-          'card.fuduoduo.title': '福多多销售学习与训练平台',
-          'card.fuduoduo.desc': '为北京捷通无限科技有限公司独立完成架构、开发与交付的企业级销售学习与知识平台，约 100 名销售人员实际使用。知识库沉淀 3,200+ 份内部文档（约 90,000 个证据段），通过证据约束确保回答必须带引用、证据不足时拒绝臆测、资料冲突时转人工复核。',
-          'card.fuduoduo.cta': '在线入口',
-          'card.memory.alt': 'Memory Agent 演示界面——展示记忆卡片目录与显著度条',
-          'card.memory.title': 'Memory Agent',
-          'card.memory.desc': 'MCP 原生持久记忆 AI Agent，可跨会话记住重要上下文、自动召回相关事实并淘汰过时信息，已部署于 Azure（日本东部）在线运行。检索基准下召回率 1.000、陈旧事实率 0.000；在更严格的三判据主动记忆评测中实测成功率 0.60 并如实公开。',
-          'sec.demos.title': '交互演示',
-          'sec.demos.sub': 'Interactive Demos',
-          'card.neuroblocks.alt': 'NeuroBlocks 演示界面——已完成训练的 XOR 网络及其损失与准确率曲线',
-          'card.neuroblocks.title': 'NeuroBlocks',
-          'card.neuroblocks.desc': '零配置浏览器神经网络游乐场，学习者可像搭积木一样拖拽构建并实时训练网络——支持实时损失曲线、决策边界、形状校验、一键失败诊断及跨内置 3 个数据集（含 XOR）的架构并排对比。底层由原生 JavaScript 手写 MLP 前向与反向传播引擎（支持 SGD 与 Adam）驱动，在浏览器中完成真实训练。',
-          'card.glassbox.alt': 'Glassbox402 演示界面——带演示钱包的按次付费 API 封装',
-          'card.glassbox.title': 'Glassbox402',
-          'card.glassbox.desc': '基于 x402 协议的按次付费 API 封装演示，附带收益仪表盘。',
-          'card.wattwhere.alt': 'WattWhere 演示界面——爱尔兰数据中心选址地图',
-          'card.wattwhere.title': 'WattWhere',
-          'card.wattwhere.desc': '覆盖 817 个网格单元的交互式数据中心选址地图，支持权重敏感度分析与 A/B 选址对比。',
-          'btn.demo': '在线演示',
-          'btn.video': '介绍视频',
-          'btn.github': 'GitHub',
-          'about.title': '关于',
-          'about.text': '我致力于构建端到端系统，横跨基于密码学的 Web3 协议、生产级 AI 工作流与浏览器端学习工具——注重扎实的工程验证、透明的基准评测，以及交付真正有人使用的软件。目前在南洋理工大学（NTU）攻读区块链技术硕士，预计 2027 年 11 月毕业。',
-          'footer.name': '闫江昊',
-          'toggle.aria': '切换为英文'
-        },
-        en: {
-          'page.title': 'YAN JIANGHAO - Portfolio',
-          'nav.wordmark': 'Yan Jianghao',
-          'nav.aria': 'Primary navigation',
-          'nav.work': 'Work',
-          'nav.about': 'About',
-          'nav.contact': 'Contact',
-          'hero.name': 'YAN JIANGHAO',
-          'hero.tagline': 'Builder  ·  AI  ·  Web3',
-          'hero.intro': 'Independent builder working across privacy-preserving Web3 systems, grounded enterprise AI, and interactive developer tools—focused on verifiable engineering from smart-contract cryptography to production deployments.',
-          'sec.web3.title': 'Web3 & Blockchain',
-          'sec.web3.sub': '',
-          'card.veillend.alt': 'VeilLend demo — privacy-preserving lending protocol with FHE-encrypted positions',
-          'card.veillend.title': 'VeilLend',
-          'card.veillend.desc': 'Most on-chain lending exposes every balance publicly; VeilLend encrypts collateral, debt, and liquidity amounts end-to-end using Fully Homomorphic Encryption (FHE) on Sepolia so only the wallet owner can decrypt their positions. Spans three markets (core lending and up to ~4x leverage), with all 11 contracts verified on Etherscan and 95/95 tests passing.',
-          'card.quantumsafe.svgAria': 'QuantumSafe migration diagram: Legacy ECDSA, then Hybrid AND requiring ECDSA plus ML-DSA-44, then Post-Quantum FIPS 204; ERC-4337 one-way migration',
-          'card.quantumsafe.title': 'QuantumSafe',
-          'card.quantumsafe.desc': 'A smart-wallet migration framework that helps Ethereum accounts transition safely to post-quantum security—first requiring both classic ECDSA and post-quantum ML-DSA-44 (FIPS 204, wrapping the fips204 library) signatures to pass together before moving to post-quantum-only signing (ERC-4337). Core Phases 1–7 are complete and accepted: tracer-verified on a real Rundler bundler, packet capture proving zero private-key leakage in the CLI demo, 40/40 end-to-end transactions on-chain with 56/56 state checks matching; dual ML-DSA guardian/rotation operations measured ~3.8% over the bundler packing target, recorded honestly and re-benchmarked. Phase 9R adds three-mode (Legacy/Hybrid/PQ) guardian recovery: a 17-word Recover.v1 digest with a 48-hour timelock, relayable by any non-custodial relayer that holds only gas and never touches private keys; forge 320/0, 32,768 invariant calls with 0 reverts, 35/35 negative tests, and a dual-track adversarial review with P0=0 (8 P1s logged for 9S).',
-          'card.quantumsafe.status': 'Phase 9R Complete',
-          'card.zrent.svgAria': 'ZRent privacy-proof flow: Request, Consent, ZK Proof, Fulfill, Receipt; consent-gated zero-knowledge rental flow',
-          'card.zrent.title': 'ZRent',
-          'card.zrent.desc': 'A privacy-preserving rental platform where tenants verify residency and income brackets without sharing raw addresses or payslips—using consent-gated zero-knowledge proofs across parking, resident reviews, facility booking, and on-chain CCD rent payments. Built as concept originator and backend lead in a 6-person Concordium hackathon team; the full 7-step backend flow is complete with 515/515 tests passing.',
-          'card.zrent.status': 'Backend Complete',
-          'sec.ai.title': 'AI & Agentic Systems',
-          'sec.ai.sub': '',
-          'card.fuduoduo.alt': 'Fuduoduo Sales Training Platform interface showing five training modules for sales coaching and knowledge practice',
-          'card.fuduoduo.title': 'Fuduoduo Sales Training Platform',
-          'card.fuduoduo.desc': 'An enterprise sales learning and knowledge platform independently architected, built, and delivered for Beijing Jietong Wuxian Technology, actively used by ~100 sales representatives. Grounded in 3,200+ internal documents (~90,000 evidence chunks), it enforces citation-backed answers, refuses to guess when evidence is missing, and escalates conflicting records to human reviewers.',
-          'card.fuduoduo.cta': 'Live Portal',
-          'card.memory.alt': 'Memory Agent demo — card catalog of Alice\'s memories with salience bars',
-          'card.memory.title': 'Memory Agent',
-          'card.memory.desc': 'An MCP-native AI agent that remembers important context across sessions, surfaces relevant facts automatically, and retires outdated information—deployed live on Azure (Japan East). Evaluated at 1.000 retrieval recall with a 0.000 stale-fact rate, alongside an openly reported 0.60 success rate on a stricter three-judge proactive-memory benchmark.',
-          'sec.demos.title': 'Interactive Demos',
-          'sec.demos.sub': '',
-          'card.neuroblocks.alt': 'NeuroBlocks demo — trained XOR network with loss and accuracy curves',
-          'card.neuroblocks.title': 'NeuroBlocks',
-          'card.neuroblocks.desc': 'A zero-setup browser playground where learners drag and drop blocks to build and train neural networks live—with real-time loss curves, decision boundaries, shape validation, one-click failure diagnostics, and side-by-side architecture comparison across three built-in datasets including XOR. Powered by a hand-written vanilla JavaScript MLP forward/backpropagation engine (SGD and Adam) running real training in the browser.',
-          'card.glassbox.alt': 'Glassbox402 demo — pay-per-call API wrapper with demo wallet',
-          'card.glassbox.title': 'Glassbox402',
-          'card.glassbox.desc': 'An x402 pay-per-call API wrapper demo with a revenue dashboard.',
-          'card.wattwhere.alt': 'WattWhere demo — Ireland data-centre siting map',
-          'card.wattwhere.title': 'WattWhere',
-          'card.wattwhere.desc': 'An interactive data-centre siting map over 817 tiles, with weight sensitivity and A/B site comparison.',
-          'btn.demo': 'Demo',
-          'btn.video': 'Video',
-          'btn.github': 'GitHub',
-          'about.title': 'About',
-          'about.text': 'I build end-to-end systems across cryptography-backed Web3 protocols, production AI workflows, and browser-based learning tools—focusing on concrete verification, transparent benchmarks, and shipping software that people actually use. I am currently pursuing an MSc in Blockchain at Nanyang Technological University (NTU), expected to graduate in November 2027.',
-          'footer.name': 'Yan Jianghao',
-          'toggle.aria': 'Switch language to Chinese'
-        }
-      };
-
-      function getSavedLang() {
-        try {
-          var saved = localStorage.getItem(STORAGE_KEY);
-          if (saved === 'en' || saved === 'zh') {
-            return saved;
-          }
-        } catch (e) {}
-        return 'zh';
-      }
-
-      function saveLang(lang) {
-        try {
-          localStorage.setItem(STORAGE_KEY, lang);
-        } catch (e) {}
-      }
-
-      function applyLang(lang) {
-        lang = (lang === 'en') ? 'en' : 'zh';
-        var dict = I18N[lang];
-        var i, el, key, nodes;
-
-        document.documentElement.lang = (lang === 'zh') ? 'zh-CN' : 'en';
-        document.title = dict['page.title'];
-
-        nodes = document.querySelectorAll('[data-i18n]');
-        for (i = 0; i < nodes.length; i++) {
-          el = nodes[i];
-          key = el.getAttribute('data-i18n');
-          if (Object.prototype.hasOwnProperty.call(dict, key)) {
-            el.textContent = dict[key];
-          }
-        }
-
-        nodes = document.querySelectorAll('[data-i18n-alt]');
-        for (i = 0; i < nodes.length; i++) {
-          el = nodes[i];
-          key = el.getAttribute('data-i18n-alt');
-          if (Object.prototype.hasOwnProperty.call(dict, key)) {
-            el.setAttribute('alt', dict[key]);
-          }
-        }
-
-        nodes = document.querySelectorAll('[data-i18n-aria]');
-        for (i = 0; i < nodes.length; i++) {
-          el = nodes[i];
-          key = el.getAttribute('data-i18n-aria');
-          if (Object.prototype.hasOwnProperty.call(dict, key)) {
-            el.setAttribute('aria-label', dict[key]);
-          }
-        }
-
-        var toggle = document.getElementById('lang-toggle');
-        if (toggle) {
-          toggle.setAttribute('aria-label', dict['toggle.aria']);
-          var zhOpt = toggle.querySelector('[data-lang-opt="zh"]');
-          var enOpt = toggle.querySelector('[data-lang-opt="en"]');
-          if (zhOpt) { zhOpt.classList.toggle('is-active', lang === 'zh'); }
-          if (enOpt) { enOpt.classList.toggle('is-active', lang === 'en'); }
-        }
-      }
-
-      var currentLang = getSavedLang();
-      applyLang(currentLang);
-
-      var toggleBtn = document.getElementById('lang-toggle');
-      if (toggleBtn) {
-        toggleBtn.addEventListener('click', function () {
-          currentLang = (currentLang === 'zh') ? 'en' : 'zh';
-          saveLang(currentLang);
-          applyLang(currentLang);
-        });
-      }
-    })();
-  </script>
-  <script src="assets/js/app.js"></script>
+    <button class="shot" aria-label="放大QuantumSafe截图" aria-haspopup="dialog">
+      <img src="assets/quantumsafe.png" alt="QuantumSafe · Guardian 与三种签名模式">
+      <span class="expand"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+    </button>
+  </div>
+  <dl class="story">
+    <dt>Why</dt><dd>更换签名方式时，怎样让旧设备继续可用，又给丢失密钥的用户留一条恢复路径？</dd>
+    <dt>How</dt><dd>我保留 Legacy、Hybrid 和 PQ 三种模式。恢复需要 Guardian 同意，再等 48 小时，非托管 relayer 只负责转发。</dd>
+    <dt>评估</dt><dd>Forge 测试 348 通过、0 失败。98,304 次不变量检查中有 0 次回退，三模式端到端演示覆盖 166 项断言。</dd>
+    <dt>沉淀</dt><dd>做迁移时，把正常切换和失去签名能力后的恢复分成两条路径，各自写验收用例。</dd>
+  </dl>
+  <p class="bound"><b>边界</b>截图来自模拟演示，测试结果只覆盖已执行的路径。</p>
+</article>
+<article id="veillend" data-tags="crypto" aria-labelledby="veillend-name" style="--tint:#e2ede9;--color:#326359">
+  <div class="lede">
+    <div>
+      <div class="cardtop">
+        <div class="title"><span class="emblem"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3.5"/><path d="m4 20 16-16"/></svg></span><h3 id="veillend-name">VeilLend</h3></div>
+        <a class="watch" href="https://veillend.azurewebsites.net" target="_blank" rel="noopener noreferrer" aria-label="打开演示 · VeilLend（新窗口）"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>打开演示</a>
+      </div>
+      <p class="desc">市场价格公开，抵押和借款金额用密文计算。</p><p class="by">FHE 隐私借贷 · 测试网部署与钱包验证</p>
+      <div class="metrics"><span><b>FHE</b>全同态加密</span><span><b>Sepolia</b>测试网</span></div>
+    </div>
+    <button class="shot" aria-label="放大VeilLend截图" aria-haspopup="dialog">
+      <img src="assets/veillend.png" alt="VeilLend · 借贷市场与加密仓位">
+      <span class="expand"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+    </button>
+  </div>
+  <dl class="story">
+    <dt>Why</dt><dd>借贷市场需要公开报价，但旁观者看行情时，有必要知道每个人借了多少钱吗？</dd>
+    <dt>How</dt><dd>我把报价和个人仓位分开。报价保持公开，抵押和借款金额通过全同态加密（FHE）参与计算。</dd>
+    <dt>评估</dt><dd>已在 Sepolia 验证 MetaMask 操作流程。未连接钱包时能看报价，看不到个人仓位金额。</dd>
+    <dt>沉淀</dt><dd>设计隐私功能时，先按参与者列出可见字段，再分别从本人和旁观者的视角验收。</dd>
+  </dl>
+  <p class="bound"><b>边界</b>只在 Sepolia 测试网使用测试币，未验证主网真实资金场景。</p>
+</article>
+<article id="memory" data-tags="agent" aria-labelledby="memory-name" style="--tint:#eae7d3;--color:#665f32">
+  <div class="lede">
+    <div>
+      <div class="cardtop">
+        <div class="title"><span class="emblem"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3.5"/><path d="M4 5.5v13c0 4.5 16 4.5 16 0v-13M4 12c0 4.5 16 4.5 16 0"/></svg></span><h3 id="memory-name">Memory Agent</h3></div>
+        <a class="watch" href="https://openai-memory-agent.azurewebsites.net/demo/" target="_blank" rel="noopener noreferrer" aria-label="打开演示 · Memory Agent（新窗口）"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>打开演示</a>
+      </div>
+      <p class="desc">预算改了，助手能把旧值忘干净吗？</p><p class="by">MCP 持久记忆 · 记忆更新与验收</p>
+      <div class="metrics"><span><b>£400 → £150</b>预算更新</span><span><b>旧值</b>未失效</span></div>
+    </div>
+    <button class="shot" aria-label="放大Memory Agent截图" aria-haspopup="dialog">
+      <img src="assets/memory.png" alt="Memory Agent · 演示用户的记忆目录">
+      <span class="expand"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+    </button>
+  </div>
+  <dl class="story">
+    <dt>Why</dt><dd>用户调低预算后，助手这次答对了。下一次检索时，它还会把旧预算当成有效信息吗？</dd>
+    <dt>How</dt><dd>我把一次更新拆成两个检查点。先追问当前预算，再到存储层核对新旧记录的状态。</dd>
+    <dt>评估</dt><dd>把 £400 改为 £150 后，回答采用了 £150，但旧预算仍未按预期失效。</dd>
+    <dt>沉淀</dt><dd>验收会记住偏好的助手时，除了检查新值能否读出，还要单独测试旧值是否退出检索。</dd>
+  </dl>
+  <p class="bound"><b>边界</b>配图展示记忆目录，预算例子来自另一次测试，旧值失效这一项未通过。</p>
+</article>
+<article id="specguard" data-tags="agent" aria-labelledby="specguard-name" style="--tint:#e5ebef;--color:#425f73">
+  <div class="lede">
+    <div>
+      <div class="cardtop">
+        <div class="title"><span class="emblem"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1" fill="#e5ebef"/><path d="m8.5 13 2.5 2.5 5-6"/></svg></span><h3 id="specguard-name">SpecGuard</h3></div>
+        <a class="watch" href="https://devpost.com/software/specguard-mcp-aruif2" target="_blank" rel="noopener noreferrer" aria-label="打开演示 · SpecGuard（新窗口）"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>打开演示</a>
+      </div>
+      <p class="desc">发布前，逐条找出缺少工单支撑的需求。</p><p class="by">Codegeist · MCP 发布就绪度审计</p>
+      <div class="metrics"><span><b>9/12</b>演示需求已关联</span><span><b>已提交</b>评审中</span></div>
+    </div>
+    <button class="shot" aria-label="放大SpecGuard截图" aria-haspopup="dialog">
+      <img src="assets/specguard.png" alt="SpecGuard · 需求覆盖检查 · 演示录屏" class="wide">
+      <span class="expand"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+    </button>
+  </div>
+  <dl class="story">
+    <dt>Why</dt><dd>工单都关了，产品需求是否就全部落地？没有关联工单的条目最容易被漏掉。</dd>
+    <dt>How</dt><dd>我把需求覆盖和发布风险分开核对。逐条关联 Jira 工单，另按规则检查阻塞项，生成 Go/No-Go 报告。</dd>
+    <dt>评估</dt><dd>演示中 12 条需求有 9 条关联到工单，剩余 3 条可逐条回查。覆盖率单独列出，不参与风险扣分。</dd>
+    <dt>沉淀</dt><dd>做上线检查时，给每个结论留一条回到原始需求和工单的路径，方便团队复核。</dd>
+  </dl>
+  <p class="bound"><b>边界</b>有关联工单仍需核对实现。Codegeist 已提交，评审中。</p>
+</article>
+<article id="zrent" data-tags="agent crypto" aria-labelledby="zrent-name" style="--tint:#f2e3d9;--color:#904a32">
+  <div class="lede">
+    <div>
+      <div class="cardtop">
+        <div class="title"><span class="emblem"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m2 11 10-8 10 8M5 10v11h14V10M9 21v-7h6v7"/></svg></span><h3 id="zrent-name">ZRent</h3></div>
+        <a class="watch" href="https://zrent-hjasdxdbf3cagph9.japaneast-01.azurewebsites.net/" target="_blank" rel="noopener noreferrer" aria-label="打开演示 · ZRent（新窗口）"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>打开演示</a>
+      </div>
+      <p class="desc">证明收入达标，无需公开具体金额。</p><p class="by">Concordium 黑客松团队项目 · 创意提出者、后端负责人</p>
+      <div class="metrics"><span><b>515</b>项团队测试</span><span><b>2</b>层 ZK 验证</span></div>
+    </div>
+    <button class="shot" aria-label="放大ZRent截图" aria-haspopup="dialog">
+      <img src="assets/zrent-steps.png" alt="ZRent · 租房验证流程">
+      <span class="expand"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+    </button>
+  </div>
+  <dl class="story">
+    <dt>Why</dt><dd>房东需要知道租客是否符合门槛，租客却要为此交出包含更多私人信息的工资单。</dd>
+    <dt>How</dt><dd>我用 Python 和 FastAPI 实现后端，将 Agent 发起的申请、租客逐次授权和两层零知识证明验证串起来。</dd>
+    <dt>评估</dt><dd>团队项目共有 515 项测试。后端还要识别重复提交，并为处理结果生成回执。</dd>
+    <dt>沉淀</dt><dd>涉及授权的 Agent 要把「提出申请」和「本人同意」分开，重试时也要能识别同一笔请求。</dd>
+  </dl>
+  <p class="bound"><b>边界</b>515 项是团队项目总数，我负责后端。搬入流程在测试网演示。</p>
+</article>
+<article id="lottery" data-tags="" aria-labelledby="lottery-name" style="--tint:#e3ecdc;--color:#37614b">
+  <div class="lede">
+    <div>
+      <div class="cardtop">
+        <div class="title"><span class="emblem"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 6 10h3l-5 6h5l-3 3h12l-3-3h5l-5-6h3zM12 19v3"/></svg></span><h3 id="lottery-name">圣诞抽奖</h3></div>
+        <a class="watch" href="https://christmas-lottery-sjroe2vm.azurewebsites.net/" target="_blank" rel="noopener noreferrer" aria-label="打开演示 · 圣诞抽奖（新窗口）"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>打开演示</a>
+      </div>
+      <p class="desc">点选圣诞树挂饰，领取专属抽奖编号。</p><p class="by">活动小应用 · 抽奖流程开发与上线</p>
+      <div class="metrics"><span><b>25/50</b>份已抽</span><span><b>1</b>人 1 次</span></div>
+    </div>
+    <button class="shot" aria-label="放大圣诞抽奖截图" aria-haspopup="dialog">
+      <img src="assets/lottery.png" alt="圣诞抽奖 · 圣诞树挂饰选择页">
+      <span class="expand"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+    </button>
+  </div>
+  <dl class="story">
+    <dt>Why</dt><dd>活动里有人会重复点，也有人领完号忘了结果。组织者需要知道还有多少份可领。</dd>
+    <dt>How</dt><dd>我把昵称、挂饰和编号关联起来。参与者只能领取一次，开奖后锁定结果。</dd>
+    <dt>评估</dt><dd>活动已实际使用。截至 2026 年 12 月 27 日 15:03，50 份中已抽取 25 份。</dd>
+    <dt>沉淀</dt><dd>做报名或限量领取时，可以先写清重复点击应该返回什么，再设计确认页面。</dd>
+  </dl>
+  <p class="bound"><b>边界</b>这次记录只反映截图时的领取进度，未统计最终参与人数。</p>
+</article>
+</div>
+</section>
+</main>
+<footer><span>© 2026 Jianghao Yan</span><a class="back" href="#home">回到顶部 ↑</a></footer>
+</div>
+<dialog aria-labelledby="caption">
+<div class="dialogbar"><p id="caption"></p><button id="scale">原图</button><button aria-label="关闭大图" id="close" autofocus><svg class="icon" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></svg></button></div>
+<div class="viewport"><img alt=""></div>
+</dialog>
+<script>
+const select = q => document.querySelector(q);
+const projects = [...document.querySelectorAll('article')];
+const tabs = [...document.querySelectorAll('.tabs button')];
+const index = select('.links');
+function filter(tag) {
+  tabs.forEach(tab => tab.setAttribute('aria-pressed', tab.dataset.tag === tag));
+  projects.forEach(card => {
+    card.hidden = tag !== 'all' && !card.dataset.tags.split(' ').includes(tag);
+  });
+  index.replaceChildren(...projects.filter(card => !card.hidden).map(card => {
+    const link = document.createElement('a');
+    link.href = '#' + card.id;
+    link.textContent = card.querySelector('h3').textContent;
+    return link;
+  }));
+}
+tabs.forEach(tab => tab.onclick = () => {
+  if (projects.some(card => '#' + card.id === location.hash)) history.replaceState(null, '', '#projects');
+  filter(tab.dataset.tag);
+});
+filter('all');
+window.addEventListener('hashchange', () => {
+  const card = document.getElementById(location.hash.slice(1));
+  if (card?.hidden) { filter('all'); card.scrollIntoView(); }
+});
+const dialog = select('dialog'), frame = select('.viewport'), photo = frame.querySelector('img');
+function zoom(active) {
+  frame.classList.toggle('full',active);
+  select('#scale').textContent = active ? '适应屏幕' : '原图';
+  frame.scrollTo(0,0);
+}
+document.querySelectorAll('.shot').forEach(button => button.onclick = () => {
+  const img = button.querySelector('img');
+  photo.src = img.src;
+  photo.alt = img.alt;
+  select('#caption').textContent = img.alt;
+  zoom(false);
+  dialog.showModal();
+});
+photo.onclick = select('#scale').onclick = () => zoom(!frame.classList.contains('full'));
+select('#close').onclick = () => dialog.close();
+dialog.onclick = e => {
+  if (e.target !== dialog) return;
+  const r = dialog.getBoundingClientRect();
+  if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+};
+</script>
 </body>
 </html>

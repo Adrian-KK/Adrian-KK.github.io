@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 312 230"><defs><pattern id="p" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.4" fill="#b9a5ee"/></pattern></defs>
+<path fill="#eee8ff" d="M0 0h312v230H0z"/><path fill="url(#p)" d="M0 0h312v230H0z"/>
+<g stroke="#243044" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#b39be9" d="M28 40h184v158H28z" transform="rotate(-6 120 110)"/>
+<rect x="29" y="30" width="186" height="167" rx="16" fill="white"/>
+<path d="M22 54h16m-16 27h16m-16 27h16m-16 27h16m-16 27h16" stroke-width="6"/>
+<path d="M56 100h136" stroke="#b3a4d8" stroke-dasharray="5 7"/>
+<path fill="#ffbd60" d="M75 92h13v13h9L81 121 66 105h9z"/>
+<path fill="#9b83df" d="M230 94V67"/><circle cx="230" cy="61" r="8" fill="#ffbf53"/>
+<rect x="177" y="107" width="112" height="38" rx="12" fill="#9073da"/>
+<rect x="187" y="86" width="92" height="76" rx="24" fill="#c0a7ff"/>
+<rect x="196" y="98" width="74" height="47" rx="18" fill="#243044"/>
+<path stroke="white" stroke-width="6" d="M216 115v9m34-9v9"/>
+<path d="M228 127q5-5 10 0" fill="none" stroke="white"/>
+<path fill="#ffdf9f" d="M261 153l26 42q3 7-5 7h-47q-7-1-3-9l23-40q3-5 6 0Z"/>
+<path d="M259 167v15m0 9v1" stroke-width="5"/>
+<path d="M258 72l10-19m4 31 16-9" stroke-width="5"/>
+</g><g fill="#243044" font-family="Arial,sans-serif" font-size="35" font-weight="bold"><text x="56" y="78">£400</text><text x="56" y="166" fill="#6945ad" font-size="41">£150</text></g></svg>
